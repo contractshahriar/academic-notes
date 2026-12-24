@@ -1,0 +1,153 @@
+\chapter{Introduction}
+
+\section{Registers}
+The Intel 8086 processor has several types of registers categorized into general-purpose registers, segment registers, pointer and index registers. Here's a breakdown of each:
+
+\begin{figure}[th]
+   \centering
+   \begin{tabular}{r|M{2cm}|M{2cm}|l}
+      \multicolumn{1}{r}{} &
+      \multicolumn{1}{c}{HIGH} &
+      \multicolumn{1}{c}{LOW}
+      \\\cline{2-3}
+      Accumulator \, AX &
+      AH & AL &
+      \rspan{4}{General Registers}
+      \\\cline{2-3}
+      Base \, BX &
+      BH & BL
+      \\\cline{2-3}
+      Count \, CX &
+      CH & CL
+      \\\cline{2-3}
+      Data \, DX &
+      DH & DL &
+
+      \\\cline{2-3}
+      \multicolumn{4}{c}{}
+      \\\cline{2-3}
+
+      Source &
+      \multicolumn{2}{c|}{SI} &
+      \rspan{2}{Index Registers}
+      \\\cline{2-3}
+      Destination &
+      \multicolumn{2}{c|}{DI} &
+
+      \\\cline{2-3}
+      \multicolumn{4}{c}{}
+      \\\cline{2-3}
+
+      Instruction &
+      \multicolumn{2}{c|}{IP} &
+      \rspan{3}{Pointer Registers}
+      \\\cline{2-3}
+      Stack &
+      \multicolumn{2}{c|}{SP} &
+      \\\cline{2-3}
+      Base &
+      \multicolumn{2}{c|}{BP} &
+      
+      \\\cline{2-3}
+      \multicolumn{4}{c}{}
+      \\\cline{2-3}
+
+      Code &
+      \multicolumn{2}{c|}{CS} &
+      \rspan{4}{Segment Registers}
+      \\\cline{2-3}
+      Stack &
+      \multicolumn{2}{c|}{SS} &
+      \\\cline{2-3}
+      Data &
+      \multicolumn{2}{c|}{DS} &
+      \\\cline{2-3}
+      Extra &
+      \multicolumn{2}{c|}{ES} &
+      \\\cline{2-3}
+   \end{tabular}
+   \caption{Intel 8086 processor Registers}
+\end{figure}
+
+\section{Application of the these registers}
+
+
+
+\subsection{General-Purpose Registers}
+General-purpose registers are consist of two 8-bit registers High and Low, which can be combined together and used as a 16-bit register.
+
+
+\begin{itemize}
+   \item \textbf{AX (Accumulator):}
+   Used for arithmetic, logic and I/O operations where data is transferred between the processor and I/O devices (e.g., ports). AX for Word (16-bit) and AH/AL for (8-bit).
+   
+   \item \textbf{BX (Base):}
+   Used for based, based indexed or register indirect addressing.
+   
+   \item \textbf{CX (Count):}
+   Used in Loop, shift/rotate instructions and as a counter in string manipulation.
+   
+   \item \textbf{DX (Data):}
+   Used as a port number in I/O operations. In 32-bit multiply and divide instruction the DX register contains high-order word of the initial or resulting number. 
+\end{itemize}
+
+% \subsection{Pointers and Index Registers:}
+% \begin{itemize}
+%    \item \textbf{IP (Instruction pointer):} Stores memory location of next instruction to be executed.
+% \end{itemize}
+
+
+
+\section{Main Computing System Structure}
+The main structure comprises three segments used by the 8086 processor:
+
+\textbf{Code Segment:} Where the executable instructions are stored.
+
+\textbf{Data Segment:} Where program data is kept.
+
+\subsection{Stack Segment} The Stack Segment stores temporary data, especially the contents of registers during interrupts, typically for return addresses.
+
+Syntax to define stack size: \texttt{.STACK size} \ e.g: \texttt{.STACK 100h}. Allocates 100h bytes (256 bytes) for stack segment.
+
+A 16-bit Stack Pointer (SP) is used to keep track of the top of the stack. 
+
+\subsubsection{Stack Operations}
+The stack operates on the Last In, First Out (LIFO) principle, with primary functions like:
+
+\begin{tabular}{ll}
+   PUSH &: Decreases the stack pointer (SP) by 2 and stores a value.\\
+   POP &: Retrieves a value from the stack and increases the SP by 2.
+\end{tabular}
+
+
+
+\subsection{Directive Model}
+Defines the size of the code and data segments, depending on the model used (e.g., small, medium, compact, large).
+
+\begin{tabularx}{\textwidth}{|C|C|C|}\hline
+   \thcx{Model} & \thcx{Code Segment} & \thcx{Data Segment}
+   \\\hline
+   SMALL & one & one \\\hline
+   MEDIUM & multiple & one \\\hline
+   COMPACT & one & multiple \\\hline
+   LARGE & multiple & multiple \\\hline
+   \multicolumn{3}{|c|}{One segment size is 64 KB}
+   \\\hline
+\end{tabularx}
+
+% \begin{tabularx}{\textwidth}{XXX}\hline
+   
+%    &
+   
+% \end{tabularx}
+
+% Consider the following instructions and mention register used by these:
+% \begin{enumerate}[itemsep=1ex]
+% \item MUL
+% \item OUT
+% \item LOOP
+% \item PUSH
+% \item INT 21H( for single character input)
+% \item INT 21H( for single character output)
+% \item INT 21H( for string output)
+% \end{enumerate}

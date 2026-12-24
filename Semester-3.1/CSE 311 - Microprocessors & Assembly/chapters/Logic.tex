@@ -1,0 +1,270 @@
+\chapter{Logic Instructions}
+
+\section{AND, OR, and XOR Instructions}
+The AND, OR, and XOR instructions perform the named logic operations. The formats are:
+\begin{center}
+   \begin{tabular}{l l}
+      \texttt{AND} & destination, source \\
+      \texttt{OR} & destination, source \\
+      \texttt{XOR} & destination, source \\
+   \end{tabular}
+\end{center}
+The result.of the operation-is stored in the destination, which must be a register or memory location. The source may be a constant, register, or memory location. However, memory-to-memory operations are not allowed.
+
+\subsubsection{Effect on flags}
+\begin{tabular}{ll}
+   SF, ZF, PF & : reflect the result \\
+   AF & : undefined \\
+   CF, OF & : 0 \\
+\end{tabular}
+
+\section{Masking}
+One use of AND, OR, and XOR is to selectively modify the bits in
+the destination. To do this, we construct a source bit pattern known as \textbf{mask} pattern. To choose the mask bits, we make use of the following properties of AND, OR, and XOR:
+
+\begin{center}
+   \begin{tabularx}{0.6\textwidth}{p{4cm}p{4cm}l}
+      b \texttt{AND} 0 = 0 (Clear) &
+      b \texttt{OR} 0 = b (No change)&
+      b \texttt{XOR} 0 = b (No change)\\
+      
+      b \texttt{AND} 1 = b (No change)&
+      b \texttt{OR} 1 = 1 (Set)&
+      b \texttt{XOR} 1 = $\sim$b (Toggle) \\
+
+      \multicolumn{3}{l}{\texttt{NOT} b = $\sim$b (Toggle)}
+   \end{tabularx}
+\end{center}
+
+\vspace{1em}
+From these, we may conclude that:
+\begin{itemize}
+   \item The AND instruction can be used to clear specific destination bits while preserving the others.
+   \item The OR instruction can be used to set specific destination bits while preserving the others.
+   \item The XOR instruction can be used to complement/toggle specific destination bits while preserving the others.
+   \item The NOT instruction can be used to complement/toggle all destination bits while preserving the others.
+\end{itemize}
+
+\vspace{1em}
+\subsubsection{To clear all bits, XOR is preferred over AND.}
+\lstinline|XOR AX,AX|  (2 bytes) \quad
+\lstinline|AND AX,0| (3 bytes)\\
+XOR AX, AX is smaller (2 bytes) because it encodes both operands in the same register, whereas AND AX, 0 requires 3 bytes (1-byte opcode + 2-byte immediate operand for the mask 0). XOR clears all bits efficiently without needing an additional mask, making it faster and more compact.
+
+\subsubsection{To toggle all bits, NOT is preferred over XOR.}
+\lstinline|NOT AX| (1 byte) \quad
+\lstinline|XOR AX,FFFFh| (3 bytes)\\
+NOT AX is smaller (1 byte) because it directly toggles all bits of the operand, whereas XOR AX, FFFFh requires 3 bytes (1-byte opcode + 2-byte immediate mask FFFFh). NOT is more efficient and compact for toggling all bits since it doesn't require a mask.
+
+\pagebreak
+\begin{center}
+   \large
+   \textbf{Example}
+\end{center}
+
+Suppose AX contains \textbf{last two digits} of your registration number in \textbf{hexadecimal}. Now perform the following operations \textbf{sequentially} and show how status flags SF, ZF and PF are changing.
+\begin{enumerate}
+   \item Clear last 2 bits.
+   \item Set first 2 bits.
+   \item Toggle bit 5 and 6.
+   \item Toggle all bits.
+\end{enumerate}
+
+\vspace{1em}
+\textbf{Solution:}\\
+The last two digits of the registration number are 40h in hexadecimal.
+\begin{center}
+   \begin{tabular}{ll}
+      \begin{tabular}{|l|l|l|l|l|l|l|l|}\hline
+         0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\\hline
+      \end{tabular}
+      & (40h in binary)
+
+      \\
+      \arrayrulecolor{white}
+      \begin{tabular}{|c|c|c|c|c|c|c|c|}
+         7 & 6 & 5 & 4 & 3 & 2 & 1 & 0
+      \end{tabular} & 
+      (bit index) \\
+   \end{tabular}
+\end{center}
+
+\quad \quad \quad \lstinline|MOV AX,40h|
+
+\begin{enumerate}[parsep=2em]
+   \item \textbf{Clear last 2 bits.}\\
+   To clear the last 2 bits, we will make use of the: \ b \texttt{AND} 0 = 0 (clear) and b \texttt{AND} 1 = b (no change) property.\\
+   \lstinline|AND AX,0FCh| \quad or \quad \lstinline|AND AX,11111100b|\\[1em]
+   \begin{tabular}{llllllll}
+      0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+      1 & 1 & 1 & 1 & 1 & 1 & 0 & 0 \\\hline
+      0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+   \end{tabular}
+   \quad (FCh) \quad\quad\quad
+   SF = 0, \ ZF = 0, \ and PF = 0
+
+   \item \textbf{Set first 2 bits.}\\
+   To set the first 2 bits, we will make use of the: \ b \texttt{OR} 1 = 1 (set) and b \texttt{OR} 0 = b (no change) property.\\
+   \lstinline|OR AX,0C0h| \quad or \quad \lstinline|OR AX,11000000b|\\[1em]
+   \begin{tabular}{llllllll}
+      0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+      1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\\hline
+      1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+   \end{tabular}
+   \quad (C0h) \quad\quad\quad
+   SF = 1, \ ZF = 0, \ and PF = 1
+
+   \item \textbf{Toggle bit 5 and 6.}\\
+   To toggle bits 5 and 6, we will make use of the: \ b \texttt{XOR} 1 = $\sim$b (toggle) and b \texttt{OR} 0 = b (no change) property.\\
+   \lstinline|XOR AX,60h| \quad or \quad \lstinline|XOR AX,01100000b|\\[1em]
+   \begin{tabular}{llllllll}
+      1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+      0 & 1 & 1 & 0 & 0 & 0 & 0 & 0 \\\hline
+      1 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+   \end{tabular}
+   \quad (60h) \quad\quad\quad
+   SF = 1, \ ZF = 0, \ and PF = 1
+
+   \item \textbf{Toggle all bits.}\\
+   To toggle all bits, we will make use of the: \ \texttt{NOT} b = $\sim$b (toggle) property.\\
+   \lstinline|NOT AX|\\[1em]
+   \begin{tabular}{llllllll}
+      1 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\\hline
+      0 & 1 & 0 & 1 & 1 & 1 & 1 & 1 \\
+   \end{tabular} \quad\quad\quad
+   SF = 0, \ ZF = 0, \ and PF = 1
+\end{enumerate}
+
+\pagebreak
+
+\textbf{Write an assembly program to convert a lowercase letter to uppercase (using logic instructions).}
+
+\begin{tabularx}{0.6\textwidth}{llXll}
+   Character & Binary (ASCII) && Character & Binary (ASCII) \\
+   a & 01\red{1}00001 (61h) && A & 01\red{0}00001 (41h) \\
+   b & 01\red{1}00010 (62h) && B & 01\red{0}00010 (42h) \\
+   c & 01\red{1}00011 (63h) && C & 01\red{0}00011 (43h) \\
+   . & . && . & . \\
+   . & . && . & . \\
+   z & 01111010 (7Ah) && Z & 01011010 (5Ah) \\
+\end{tabularx}
+
+\vspace{1em}
+Without using logic instruction:
+\begin{lstlisting}
+   MOV AL, 'a'             ; Load the lowercase letter 'a' into AL
+   SUB AL, 20h             ; Subtract 20h to convert to uppercase
+\end{lstlisting}
+
+Using logic instruction:
+\begin{lstlisting}
+   MOV AL, 'a'             ; Load the lowercase letter 'a' into AL
+   AND AL, 11011111b       ; Clear the 5th bit to convert to uppercase
+   ; or
+   AND AL, 0DFh            ; Clear the 5th bit to convert to uppercase
+\end{lstlisting}
+
+
+\vspace{1em}
+\textbf{Write an assembly program to convert an ASCII digit to a number (using logic instructions).}
+
+\vspace{1em}
+\begin{tabularx}{0.6\textwidth}{llXll}
+   ASCII & Binary & & ASCII & Binary \\
+   {'0'} & \red{0011}0000 (30h) && {0} & \red{0000}0000 (0h) \\
+   {'1'} & \red{0011}0001 (31h) && {1} & \red{0000}0001 (1h) \\
+   {'2'} & \red{0011}0010 (32h) && {2} & \red{0000}0010 (2h) \\
+   . & . && . & . \\
+   . & . && . & . \\
+   {'9'} & \red{0011}1001 (39h) && {9} & \red{0000}1001 (9h) \\
+\end{tabularx}
+
+Without using logic instruction:\\
+ASCII digits are represented in the range 30h to 39h. To convert an ASCII digit to a number, we need to subtract 30h from the ASCII value. For example, ASCII '5' (35h) should be converted to 5.
+\begin{lstlisting}
+   MOV AL, '5'             ; Load the ASCII digit '5' into AL
+   SUB AL, 30h             ; Subtract 30h to convert to number 5
+   ; or
+   SUB AL, '0'             ; Subtract 30h to convert to number 5
+\end{lstlisting}
+
+Using logic instruction:
+\begin{lstlisting}
+   MOV AL, '5'             ; Load the ASCII digit '5' into AL
+   AND AL, 00001111b       ; Clear the upper nibble to convert to number
+   ; or
+   AND AL, 0Fh             ; Clear the upper nibble to convert to number
+\end{lstlisting}
+
+\pagebreak
+\section{TEST Instruction}
+The TEST Instruction performs an AND operation of the destination
+with the source but does not change the destination contents. The purpose of the TEST instruction is to set the status flags. The format is:
+\begin{center}
+   \begin{tabular}{l l}
+      \texttt{TEST} & destination, source
+   \end{tabular}
+\end{center}
+
+\vspace{1em}
+\textbf{Write an assembly program to check the last two bits of your registration number is even or odd and display it.}
+
+Hint: Even numbers have LSB 0; odd numbers have LSB 1.
+
+\vspace{1em}
+\begin{lstlisting}
+.MODEL SMALL
+
+.DATA
+   evenMSG DB "Even$"      ; Message for Even
+   oddMSG DB "Odd$"        ; Message for Odd
+
+.CODE
+MAIN PROC
+   MOV AX, @DATA           ; Load the data segment address
+   MOV DS, AX              ; Initialize DS with data segment
+
+   MOV AX, 40h             ; Load the registration number into AX
+   TEST AX, 1              ; Test the LSB
+   JZ EVEN                 ; If LSB is 0, the number is Even, ZF = 1
+
+   LEA DX, oddMSG          ; If not, load the address of oddMSG
+   JMP DISPLAY             ; Jump to DISPLAY
+
+EVEN:
+   LEA DX, evenMSG         ; Load the address of evenMSG
+
+DISPLAY:
+   MOV AH, 09h             ; DOS interrupt to display string
+   INT 21h
+   MOV AH, 4Ch             ; Terminate program
+   INT 21h
+
+MAIN ENDP
+END MAIN
+\end{lstlisting}
+
+
+\textbf{Explanation} (optional):\\
+\begin{tabular}{llllllll}
+   0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+   0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 \\\hline
+   0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\end{tabular}
+\quad (1h) \quad\quad\quad
+ZF = 0
+
+
+As TEST performs a bitwise AND operation and modifies the flags without changing the value in the register, we can use JZ to check if the number is even or odd. If the LSB is 0, the Zero Flag (ZF) is set, and JZ jumps to the EVEN label; otherwise, it proceeds to display "Odd." Since for 40h the LSB is 0, JZ directs the program to display "Even."
+
+
+\vspace{2em}
+\textbf{Practice Problem:}
+\begin{enumerate}
+   \item Write an assembly program to clear LSB of AL.
+   \item Write an assembly program to set MSB of AL.
+   \item Write an assembly program to test MSB of AL is 0/1.
+   \item Write an assembly program to check if a number is positive or negative and display it.
+   \item Write an assembly program to check whether a number is divisible by 2 or not.
+   \item Write an assembly program to convert an uppercase letter to lowercase using logic instructions.
+\end{enumerate}

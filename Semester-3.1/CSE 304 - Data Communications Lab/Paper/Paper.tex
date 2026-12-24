@@ -1,0 +1,63 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{algorithmic}
+\usepackage{array}
+\usepackage{hyperref}
+
+\begin{document}
+
+% \title{Effect of Different Channel Spacings for DWDM System Using Optical Amplifiers}
+\title{{\bfseries Effect of Different Channel Spacings for DWDM System Using Optical Amplifiers}}
+
+\author{
+    \IEEEauthorblockN{Md. Raier Rahman Ove, Md. Tausif Uddin, Wasiu Jahan Labonno, Nafisa Akter}
+    \IEEEauthorblockA{Department of Computer Science and Engineering, \ University of Asia Pacific\\
+    Email: {author's email if required}}
+}
+
+\maketitle
+
+\begin{abstract}
+Dense Wavelength Division Multiplexing (DWDM) is a pivotal technology for modern high-capacity optical networks. This paper investigates the performance of a DWDM system transmitting 16 input channels over an optical fiber medium, amplified by optical amplifiers. The channel spacings evaluated are 0.2 nm, 0.4 nm, 0.6 nm, and 0.8 nm. Signal quality, spectral efficiency, and amplification efficiency are analyzed. Results demonstrate that while tighter channel spacing increases spectral efficiency, it incurs penalties in signal quality. Wider spacings enhance performance metrics at the cost of reduced capacity. This study offers insights for optimizing DWDM system design based on application requirements.
+\end{abstract}
+
+\begin{IEEEkeywords}
+DWDM, Channel Spacing, Optical Amplifiers, Signal Integrity, Dense Communication.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Dense Wavelength Division Multiplexing (DWDM) is a cornerstone technology in modern optical communication systems, enabling the transmission of multiple data channels over a single optical fiber by utilizing closely spaced wavelengths. This technology has revolutionized telecommunications by significantly increasing the bandwidth capacity of optical networks without requiring additional physical fiber infrastructure.
+
+A critical parameter in DWDM system design is the channel spacing, which determines the spectral separation between adjacent wavelength channels. The International Telecommunication Union (ITU) standardizes DWDM channel spacings, with common values including 100 GHz (~0.8 nm), 75 GHz (~0.2 nm), 50 GHz (~0.4 nm), and even tighter spacings like 25 GHz (~0.2 nm). This study explores the effect of varying channel spacings on system performance, including Bit Error Rate (BER) and Quality Factor (Q-Factor).
+
+\section{Literature Review}
+Several studies have explored the impact of varying channel spacings on DWDM systems, focusing on parameters such as BER, Q-Factor, and Eye Diagram metrics. Optical amplifiers, such as Erbium-Doped Fiber Amplifiers (EDFAs), play a crucial role in mitigating signal attenuation and enhancing system reach. Studies have shown that while narrower channel spacings maximize spectral efficiency, they require advanced modulation formats and precise dispersion management techniques.
+
+\section{Methodology}
+A simulation-based approach is utilized, where a DWDM system is modeled with varying channel spacings (25 GHz, 50 GHz, 75 GHz, and 100 GHz). Optical amplifiers, such as EDFAs, are integrated to evaluate their impact on signal gain, noise figure, and transmission distance. Dispersion Compensation Fibers (DCFs) are used to mitigate chromatic dispersion effects exacerbated at narrow channel spacings. 
+
+\section{Results and Discussion}
+The simulation results indicate that narrower channel spacings lead to higher noise floors and potential spectral overlap, increasing inter-channel interference. As spacing decreases, BER increases and Q-Factor decreases. The analysis of BER and Q-factor suggests that a 100 GHz channel spacing is optimal for achieving the highest Q-factor and lowest BER.
+
+% \begin{figure}[ht]
+%     \centering
+%     \includegraphics[width=0.45\textwidth]{eye_diagram.png}
+%     \caption{Eye Diagram for Different Channel Spacings}
+%     \label{fig:eye_diagram}
+% \end{figure}
+
+\section{Conclusion}
+This study emphasizes the importance of channel spacing in DWDM systems. The analysis of BER and Q-factor shows that a channel spacing of 100 GHz is the most suitable for achieving optimal performance. Although narrower channel spacings offer higher spectral efficiency, they result in significantly higher BER and lower Q-factor. Optimizing channel spacing with EDFAs is essential for maintaining signal integrity and fulfilling the requirements of high-capacity optical networks.
+
+\section{References}
+\begin{thebibliography}{99}
+    \bibitem{ref1} Soso AL, Bruno G, Nijhof J., "DWDM optical extension to the transport SDN controller," in Proc. of Fotonica AEIT Italian Conference, 2015.
+    \bibitem{ref2} Ushijima I, Takamoto M, Das M, et al., "Cryogenic optical lattice clocks," Nat Photonics, 9:185–189, 2015.
+    \bibitem{ref3} Schoppe M et al., "Ultrafast optical clock with two cold-atom ensembles," Nat Photon, 11:48–52, 2017.
+    \bibitem{ref4} Kumar C, Goyal R., "Performance analysis of hybrid optical amplifiers for super dense wavelength division multiplexing system," Microw Opt Technol Lett, 2018.
+    \bibitem{ref5} Takashi K, Suzuki T, Takahashi M, Sugizaki R, Ogoshi H., "Enhanced optical Raman amplification," in Proc. of OFC/NFOEC, 2015.
+\end{thebibliography}
+
+\end{document}

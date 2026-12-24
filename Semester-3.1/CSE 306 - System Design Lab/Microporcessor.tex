@@ -1,0 +1,339 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[nomarginpar, margin=1.27cm]{geometry}
+\input{/Users/shahriararfin/Workspace/LaTex/#Packages/Preamble.tex}
+\usepackage{fix-cm}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows}
+\usetikzlibrary{mindmap}
+
+% #ANCHOR Settings
+\renewcommand{\normalsize}{\fontsize{11pt}{16pt}\selectfont}
+\newcommand{\normalsizex}{\fontsize{13pt}{16pt}\selectfont}
+\captionsetup{font=footnotesize}
+% Disable hyphenation
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+% Define custom colors
+\definecolor{UAPPurple}{HTML}{800080}
+\definecolor{UAPBlue}{HTML}{003366}
+
+
+
+\begin{document}
+% Title Page
+\begin{titlepage}
+\normalsizex
+\begin{center}
+   \includegraphics[width=0.25\textwidth]{figures/uap_logo.png} \\[1cm]
+
+   \textbf{\LARGE \textcolor{UAPPurple}{UNIVERSITY OF ASIA PACIFIC}} \\[0.5cm]
+   \textbf{\Large \textcolor{UAPBlue}{DEPARTMENT OF COMPUTER SCIENCE \& ENGINEERING}}
+
+
+   \vspace{1cm}
+   {\textbf{Course Title:} Microprocessors \& Assembly
+   \hspace{0.5cm}
+   \textbf{Course Code:} CSE-311}
+
+   \vspace{2cm}
+   \textbf{\Huge Assignment on} \\[1em]
+   \textbf{\Large Comparative Analysis of Intel Microprocessors} \\[0.5cm]
+
+   \vspace{2cm}
+   \textbf{\large Submitted to:}\\[0.5em]
+   \textbf{Shaila Rahman} \\
+   Assistant Professor, \\
+   Department of Computer Science \& Engineering, \\
+   University of Asia Pacific \\[2cm]
+   
+   \vspace{1cm}
+   \textbf{\large Submitted by:}\\[0.5em]
+   \begin{tabular}{ll}
+      22101043 &: Umme Kulsum Surovi \\
+      \multicolumn{2}{c}{Section: A}
+   \end{tabular}
+
+   \vfill
+   \textbf{\large Submitted on:} 15 December 2024
+\end{center}
+\end{titlepage}
+
+% \newpage
+% \tableofcontents
+
+% Content Page
+\newpage
+\sloppy
+
+\section{Intel 8086 (1978)}
+Introduction: Released in 1978, the Intel 8086 was one of the first widely used microprocessors in personal computers and marked a significant milestone in the development of modern computing. It was the first member of the x86 family, which would later become the dominant architecture in PCs.
+
+\begin{itemize}[parsep=0em,itemsep=0.5em,leftmargin=*]
+   \item Registers: The 8086 featured a 16-bit general-purpose register set, including AX, BX, CX, DX, and others for addressing and manipulating data.
+   \item Memory: The 8086 supported up to 1 MB of addressable memory, which was a breakthrough at the time.
+   \item ALU: It used a 16-bit ALU to perform basic arithmetic and logic operations.
+   \item Pipelining: The 8086 did not have pipelining, making it slower compared to later processors.
+   \item Data Bus: The data bus was 16 bits wide, meaning it could process 16 bits of data at a time.
+   \item Address Bus: The address bus was 20 bits, allowing the processor to address 1 MB of memory.
+   \item Cache Memory: The 8086 did not include cache memory.
+   \item Bit-width: 16-bit processor, marking a significant step from earlier 8-bit processors.
+   \item Clock Speed: Initially operated at 4.77 MHz, later versions ran up to 10 MHz.
+\end{itemize}
+
+\section{Intel 80186 (1982)}
+Introduction: The Intel 80186 was a refined version of the 8086, released in 1982. It introduced a more integrated approach with additional features like built-in peripherals, targeting embedded systems and industrial applications.
+\begin{itemize}[parsep=0em,itemsep=0.5em,leftmargin=*]
+   \item Registers: The 80186 featured a similar set of 16-bit registers to the 8086.
+   \item Memory: Like the 8086, it supported up to 1 MB of addressable memory.
+   \item ALU: It used a 16-bit ALU, like the 8086, but with minor optimizations.
+   \item Pipelining: No pipelining support.
+   \item Data Bus: 16-bit data bus.
+   \item Address Bus: 20-bit address bus, similar to the 8086.
+   \item Cache Memory: No cache memory included.
+   \item Bit-width: 16-bit processor.
+   \item Clock Speed: Clock speeds ranged from 6 MHz to 25 MHz.
+\end{itemize}
+
+\vspace{1em}
+\section{Intel 80286 (1982)}
+Introduction: The Intel 80286, released in 1982, was a significant upgrade over the 80186. It featured a 24-bit address bus, allowing it to access up to 16 MB of memory, and was used in many early IBM PCs and compatible systems.
+\begin{itemize}[parsep=0em,itemsep=0.5em,leftmargin=*]
+   \item Registers: 16-bit general-purpose registers similar to the 8086 but with more advanced addressing modes.
+   \item Memory: It could address up to 16 MB of memory due to the 24-bit address bus.
+   \item ALU: 16-bit ALU for arithmetic and logic operations.
+   \item Pipelining: Limited pipelining (not as sophisticated as later processors).
+   \item Data Bus: 16-bit data bus.
+   \item Address Bus: 24-bit address bus allowed access to 16 MB of memory.
+   \item Cache Memory: No integrated cache memory.
+   \item Bit-width: 16-bit processor.
+   \item Clock Speed: Clock speeds varied from 6 MHz to 25 MHz.
+\end{itemize}
+
+\vspace{1em}
+\section{Intel 80386 (1985)}
+Introduction: Released in 1985, the Intel 80386 was the first 32-bit microprocessor in the x86 family. It introduced the ability to address 4 GB of memory and was widely used in early PCs, laying the foundation for future computing developments.
+\begin{itemize}[parsep=0em,itemsep=0.5em,leftmargin=*]
+   \item Registers: 32-bit general-purpose registers, offering a significant performance boost.
+   \item Memory: It could address up to 4 GB of memory, thanks to the 32-bit address bus.
+   \item ALU: The 80386 featured a 32-bit ALU for more powerful arithmetic and logic operations.
+   \item Pipelining: It had basic pipelining capabilities for improved performance.
+   \item Data Bus: 32-bit data bus.
+   \item Address Bus: 32-bit address bus, allowing up to 4 GB of addressable memory.
+   \item Cache Memory: No integrated cache in the base model, but later versions included L1 cache.
+   \item Bit-width: 32-bit processor.
+   \item Clock Speed: Clock speeds ranged from 12 MHz to 40 MHz.
+\end{itemize}
+
+\vspace{1em}
+\section{Intel 80486 (1989)}
+Introduction: Released in 1989, the Intel 80486 improved upon the 80386 with an integrated floating-point unit (FPU) and support for pipelining, making it faster and more efficient for both general computing and scientific applications.
+\begin{itemize}[parsep=0em,itemsep=0.5em,leftmargin=*]
+   \item Registers: 32-bit registers with better addressing modes and support for 32-bit operations.
+   \item Memory: Like the 80386, it could address up to 4 GB of memory.
+   \item ALU: 32-bit ALU with floating-point support.
+   \item Pipelining: Introduced pipelining, allowing better parallel processing and improving the speed of instructions.
+   \item Data Bus: 32-bit data bus.
+   \item Address Bus: 32-bit address bus.
+   \item Cache Memory: Some models included L1 cache.
+   \item Bit-width: 32-bit processor.
+   \item Clock Speed: Clock speeds ranged from 20 MHz to 100 MHz.
+\end{itemize}
+
+\vspace{1em}
+\section{Intel Pentium (1993)}
+Introduction: Released in 1993, the Pentium processor marked a major leap in computing power. It was the first processor to implement superscalar architecture, which allowed it to execute multiple instructions simultaneously.
+\begin{itemize}[parsep=0em,itemsep=0.5em,leftmargin=*]
+   \item Registers: 64-bit registers for efficient processing of 32-bit data.
+   \item Memory: 4 GB of addressable memory.
+   \item ALU: Dual ALUs (arithmetic logic units) for handling multiple instructions simultaneously.
+   \item Pipelining: Superscalar architecture with two pipelines, enabling parallel instruction execution.
+   \item Data Bus: 64-bit data bus.
+   \item Address Bus: 32-bit address bus.
+   \item Cache Memory: L1 cache of 16-32 KB per core.
+   \item Bit-width: 32-bit processor.
+   \item Clock Speed: Clock speeds ranged from 60 MHz to 300 MHz.
+\end{itemize}
+
+\vspace{1em}
+\section{Intel Pentium I (P54C, 1993)}
+Introduction: The Pentium I was an improved version of the original Pentium processor, featuring better performance and power efficiency.
+\begin{itemize}[parsep=0em,itemsep=0.5em,leftmargin=*]
+   \item Registers: 64-bit registers for enhanced performance.
+   \item Memory: 4 GB addressable memory.
+   \item ALU: Dual ALUs, supporting better parallel processing.
+   \item Pipelining: Superscalar architecture with two pipelines.
+   \item Data Bus: 64-bit data bus.
+   \item Address Bus: 32-bit address bus.
+   \item Cache Memory: 16 KB L1 cache per core.
+   \item Bit-width: 32-bit processor.
+   \item Clock Speed: 60 MHz to 200 MHz.
+\end{itemize}
+
+\vspace{1em}
+\section{Intel Pentium II (1997)}
+Introduction: Released in 1997, the Pentium II improved upon the original Pentium with a more advanced architecture and better support for 3D graphics and multimedia applications.
+\begin{itemize}[parsep=0em,itemsep=0.5em,leftmargin=*]
+   \item Registers: 64-bit registers, enhancing performance for multimedia and 3D applications.
+   \item Memory: 64 GB addressable memory, with 64-bit support.
+   \item ALU: Dual ALUs, along with better support for SIMD (Single Instruction, Multiple Data) operations.
+   \item Pipelining: Superscalar architecture with two pipelines, enabling better parallel processing.
+   \item Data Bus: 64-bit data bus.
+   \item Address Bus: 32-bit address bus.
+   \item Cache Memory: L1 cache (16 KB) and L2 cache (128 KB to 512 KB).
+   \item Bit-width: 32-bit processor.
+   \item Clock Speed: 233 MHz to 450 MHz.
+\end{itemize}
+
+\vspace{1em}
+\section{Intel Core 2 (2006)}
+Introduction: The Intel Core 2 series, released in 2006, marked a major performance leap with dual-core processing and improved power efficiency. It became the foundation for many modern Intel processors.
+\begin{itemize}[parsep=0em,itemsep=0.5em,leftmargin=*]
+   \item Registers: 64-bit registers.
+   \item Memory: 64 GB addressable memory.
+   \item ALU: Dual-core architecture with separate ALUs for each core.
+   \item Pipelining: Advanced pipelining, with out-of-order execution for improved performance.
+   \item Data Bus: 64-bit data bus.
+   \item Address Bus: 64-bit address bus.
+   \item Cache Memory: L1 cache (32 KB per core), L2 cache (2 MB per core).
+   \item Bit-width: 64-bit processor.
+\end{itemize}
+
+\vspace{1em}
+\section{Intel Core 2 Duo (2006)}
+Introduction: Released in 2006, the Core 2 Duo was Intel’s first dual-core processor built on the 65nm process. It provided excellent performance and power efficiency, making it a popular choice for both laptops and desktops.
+\begin{itemize}[parsep=0em,itemsep=0.5em,leftmargin=*]
+   \item Registers: 64-bit registers to support 64-bit processing.
+   \item Memory: Up to 64 GB of addressable memory using 64-bit architecture.
+   \item ALU: Dual-core processors with independent ALUs for handling arithmetic and logical operations.
+   \item Pipelining: Advanced pipelining with out-of-order execution for better performance.
+   \item Data Bus: 64-bit wide.
+   \item Address Bus: 64-bit, supporting large address spaces.
+   \item Cache Memory:
+   \begin{itemize}[label=\textbullet,parsep=0.5em]
+      \item L1 Cache: 32 KB per core.
+      \item L2 Cache: 2 MB to 6 MB shared.
+   \end{itemize}
+   \item Bit-width: 64-bit processor.
+   \item Clock Speed: 1.8 GHz to 3.33 GHz.
+\end{itemize}
+
+\vspace{1em}
+\section{Intel Core i3 (2010)}
+Introduction: Launched in 2010, the Core i3 processors are entry-level models in Intel’s Core series. They are designed for basic tasks, such as office applications and light multitasking, at a budget-friendly price point.
+\begin{itemize}[parsep=0em,itemsep=0.5em,leftmargin=*]
+   \item Registers: 64-bit registers for full 64-bit processing.
+   \item Memory: Supports DDR3 and DDR4 RAM, with addressable memory up to 64 GB.
+   \item ALU: Dual-core architecture (with Hyper-Threading, providing 4 threads).
+   \item Pipelining: Advanced pipelining with efficient out-of-order execution.
+   \item Data Bus: 64-bit data bus.
+   \item Address Bus: 64-bit address bus.
+   \item Cache Memory:
+   \begin{itemize}[label=\textbullet,parsep=0.5em]
+      \item L1 Cache: 32 KB per core.
+      \item L2 Cache: 256 KB per core.
+      \item L3 Cache: 3 MB shared.
+   \end{itemize}
+   \item Bit-width: 64-bit processor.
+   \item Clock Speed: 2.4 GHz to 3.8 GHz.
+\end{itemize}
+
+\vspace{1em}
+\section{Intel Core i5 (2009)}
+Introduction: Introduced in 2009, the Core i5 series is a mid-range option aimed at users who need a balance of price and performance. It is designed for gaming, video editing, and more intensive multitasking.
+\begin{itemize}[parsep=0em,itemsep=0.5em,leftmargin=*]
+   \item Registers: 64-bit registers.
+   \item Memory: Supports DDR3/DDR4 RAM, with up to 64 GB of addressable memory.
+   \item ALU: Dual-core or quad-core processors (without Hyper-Threading in most models).
+   \item Pipelining: Advanced superscalar architecture with efficient out-of-order execution.
+   \item Data Bus: 64-bit wide.
+   \item Address Bus: 64-bit wide.
+   \item Cache Memory:
+   \begin{itemize}[label=\textbullet,parsep=0.5em]
+      \item L1 Cache: 32 KB per core.
+      \item L2 Cache: 256 KB per core.
+      \item L3 Cache: 4 MB to 8 MB shared.
+   \end{itemize}
+   \item Bit-width: 64-bit processor.
+   \item Clock Speed: 2.5 GHz to 4.2 GHz (with Turbo Boost).
+\end{itemize}
+
+\vspace{1em}
+\section{Intel Core i7 (2008)}
+Introduction: First launched in 2008, the Core i7 processors are aimed at high-performance users, such as gamers, content creators, and developers, offering excellent multitasking and computing power.
+\begin{itemize}[parsep=0em,itemsep=0.5em,leftmargin=*]
+   \item Registers: 64-bit registers for high-performance 64-bit operations.
+   \item Memory: Supports DDR3/DDR4 RAM, with up to 128 GB of addressable memory.
+   \item ALU: Quad-core or six-core processors (with Hyper-Threading, offering 8 or 12 threads).
+   \item Pipelining: Advanced pipelining with superscalar architecture and high efficiency.
+   \item Data Bus: 64-bit wide.
+   \item Address Bus: 64-bit wide.
+   \item Cache Memory:
+   \begin{itemize}[label=\textbullet,parsep=0.5em]
+      \item L1 Cache: 32 KB per core.
+      \item L2 Cache: 256 KB per core.
+      \item L3 Cache: 8 MB to 20 MB shared.
+   \end{itemize}
+   \item Bit-width: 64-bit processor.
+   \item Clock Speed: 2.8 GHz to 5.0 GHz (with Turbo Boost).
+\end{itemize}
+
+\vspace{1em}
+\section{Intel Core i9 (2017)}
+Introduction: Launched in 2017, the Core i9 series represents Intel's top-tier processors, designed for professional workloads like 3D rendering, video editing, and gaming at extreme settings.
+\begin{itemize}[parsep=0em,itemsep=0.5em,leftmargin=*]
+   \item Registers: 64-bit registers for high-performance tasks.
+   \item Memory: Supports DDR4 and DDR5 RAM, with addressable memory up to 256 GB or more.
+   \item ALU: Multicore processors with up to 24 cores and 48 threads (Hyper-Threading enabled).
+   \item Pipelining: Highly advanced pipelining, leveraging Intel's Extreme Performance technology.
+   \item Data Bus: 64-bit wide.
+   \item Address Bus: 64-bit wide.
+   \item Cache Memory:
+   \begin{itemize}[label=\textbullet,parsep=0.5em]
+      \item L1 Cache: 32 KB per core.
+      \item L2 Cache: 1 MB per core.
+      \item L3 Cache: 16 MB to 30 MB shared.
+   \end{itemize}
+   \item Bit-width: 64-bit processor.
+   \item Clock Speed: 3.5 GHz to 5.8 GHz (with Turbo Boost Max).
+\end{itemize}
+
+\pagebreak
+\section*{Summary of Key Differences}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+Feature & 8086 & 80286 & 80386 & 80486 & Pentium & Core i3/i5/i7/i9 \\
+\hline
+Registers & Basic & Basic & Enhanced & Advanced & Advanced & Advanced \\
+\hline
+Memory & 1 MB & 16 MB & 4 GB & 4 GB & 4 GB & 64 GB+ \\
+\hline
+ALU & Basic & Enhanced & Enhanced & Enhanced & Dual ALUs & Multiple Units \\
+\hline
+Pipelining & None & Minimal & Minimal & Advanced & Superscalar & Superscalar \\
+\hline
+Data Bus & 16-bit & 16-bit & 32-bit & 32-bit & 64-bit & 64-bit \\
+\hline
+Address Bus & 20-bit & 20-24 bit & 32-bit & 32-bit & 32-bit & 64-bit \\
+\hline
+Cache & None & None & L1 Cache & L1/L2 Cache & L1/L2/L3 & L1/L2/L3 \\
+\hline
+Bit Width & 16-bit & 16-bit & 32-bit & 32-bit & 32-bit & 64-bit \\
+\hline
+Clock Speed & 4.77 MHz & 6-25 MHz & 12-40 MHz & 20-100 MHz & 60 MHz-3 GHz & 1.8-5 GHz \\
+\hline
+\end{tabular}
+
+\vspace{1em}
+\section*{Evolution of Key Features}
+\begin{itemize}[parsep=0em,itemsep=0.5em,leftmargin=*]
+   \item Registers: Transitioned from basic to more advanced SIMD and AVX registers.
+   \item Memory and Addressing: Expanded from 1 MB in 8086 to up to 64 GB or more in Core series.
+   \item Cache: Significant improvements in cache size and efficiency, especially with L3 cache in modern processors.
+   \item Pipelining and Execution Units: Shift from single pipelines in early CPUs to multiple pipelines and execution units in modern CPUs for faster and more efficient processing.
+   \item Clock Speed: Increased dramatically, with modern CPUs benefiting from Turbo Boost technology for higher performance under load.
+\end{itemize}
+
+The performance improvements in these microprocessors reflect the rapid advancements in computer technology, from simple 16-bit processors to today's high-performance multi-core, 64-bit chips capable of handling complex tasks and large datasets.
+\end{document}

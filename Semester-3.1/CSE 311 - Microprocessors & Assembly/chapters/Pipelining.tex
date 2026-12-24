@@ -1,0 +1,188 @@
+\chapter{Pipelining}
+
+Pipelining is a technique used where the processor is divided into multiple segments which can work in parallel. The instruction get partially processed during its journey through the pipe. The process of fetching the next instruction when the present instruction is being executed is called as pipelining.
+
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/Pipeline.png}
+    \caption{Pipelining Architecture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/PilelineVsNonPipeline.png}
+    \caption{Pipelining vs Non-Pipelining}
+\end{minipage}
+\end{figure}
+
+
+
+\vspace{1em}
+\large\textbf{How 8086 implements pipelining}\\[0.5em]\normalsize
+The pipelining mechanism in the 8086 microprocessor involves two primary units: EU (Execution Unit) and BIU (Bus Interface Unit).
+\begin{itemize}[leftmargin=*]    
+    \item While the EU is decoding an instruction or executing an instruction, which
+    does not require use of the buses, the BIU fetches up to six instruction bytes
+    for the following instructions.
+    \item The BIU  stores these pre-fetched bytes in the 6 bytes queue on the first in first out (FIFO) basis.
+    \item BIU (Bus Interfacing Unit) fills in the queue until the entire queue is full and restarts filling once at least two or more locations of queue are vacant.
+    \item When the EU completes the execution of the existing instruction and becomes ready for the next instruction, the EU reads the next instruction byte from the queue in BIU. This is faster than sending out an address to the memory and waiting for the next instruction byte to come.
+\end{itemize}
+
+\vspace{1em}
+\large\textbf{Drawbacks of pipelining in 8086}\normalsize
+\begin{itemize}[leftmargin=*]
+    \item During JMP instructions there is a problem related to pipeline. Any Jump
+    calls non sequential instruction as BIU fetches sequentially.
+    \item Queue needs to reset and refill with the branch reference instructions this time EU has to sit idle until one instruction is fetched.
+\end{itemize}
+
+
+% Except in the case of JMP and CALL instructions, where the queue must be
+%     dumped and then reloaded starting from a new address, this pre-fetch and
+%     queue scheme greatly speeds up processing.
+
+% Pipelining has become possible due to the use of queue. BIU (Bus Interfacing
+% Unit) fills in the queue until the entire queue is full. BIU restarts filling in the queue when at least two locations of queue are vacant. Thus BIU needs at least two bytes empty space in queue for prefetching.
+
+% Except in the case of JMP and CALL instructions, where the queue must be dumped and then reloaded starting.
+
+\pagebreak
+
+
+\chapter{Memory Bank Organization in 8086}
+The 8086 microprocessor features a 20-bit address bus, enabling it to address up to $2^{20}$ (1 MB) memory locations. It has a 16-bit data bus, allowing it to transfer 16 bits of data in a single operation. However, the memory is organized in byte form (8-bit), represented as $D_0$-$D_7$.
+
+To efficiently utilize its 16-bit data bus with this 8-bit memory structure, the 8086 organizes memory into two banks:
+\begin{itemize}[leftmargin=0em,label={}]
+    \item \textbf{Odd Bank:}
+    \begin{itemize}[label=\textbullet,parsep=0.25em]
+      \item Stores the upper byte of data and corresponds to odd-addressed memory locations.
+      \item Connected to data lines D0-D7 of the data bus.
+      \item $\overline{BHE}$ acts as selector for odd bank.
+    \end{itemize}
+    \item \textbf{Even Bank:}
+    \begin{itemize}[label=\textbullet,parsep=0.25em]
+      \item Stores the lower byte of data and corresponds to even-addressed memory locations.
+      \item Connected to data lines D8-D15 of the data bus.
+      \item $A_0$ acts as selector for even bank.
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+   \draw[thick] (0,0) rectangle ++(3,5);
+   \node[align=center] at (1.5,3) {\textbf{Odd Bank}\\(512 KB)\\[1em]Higher Byte};
+   \draw[thick] (8,0) rectangle ++(3,5);
+   \node[align=center] at (9.5,3) {\textbf{Even Bank}\\(512 KB)\\[1em]Lower Byte};
+
+   % Draw data bus arrow for even bank
+   \def\arrowwidth{0.35}
+   \def\arrowheight{1}
+   \def\arrowheadheight{0.3}
+   \def\halfarrowwidth{0.2}
+   \draw[thick]
+   (9.5,0) -- ++(\arrowwidth,-\arrowheadheight) -- ++(-\halfarrowwidth,0) -- ++(0,-\arrowheight) coordinate(evendataend)
+   (9.5,0) -- ++(-\arrowwidth,-\arrowheadheight) --
+   ++(\halfarrowwidth,0) -- ++(0,-\arrowheight) coordinate(evendatastart);
+   
+   % Draw data bus arrow for odd bank
+   \draw[thick]
+   (1.5,0) -- ++(\arrowwidth,-\arrowheadheight) -- ++(-\halfarrowwidth,0) -- ++(0,-\arrowheight) coordinate(odddataend)
+   (1.5,0) -- ++(-\arrowwidth,-\arrowheadheight) --
+   ++(\halfarrowwidth,0) -- ++(0,-\arrowheight) coordinate(odddatastart);
+
+   % Draw data bus connection between even and odd bank
+   \draw[thick] (odddatastart) -- ++(-3.75,0)
+    (odddataend) -- (evendatastart) (evendataend) -- ++(1,0) -- ++(0,-0.4) -- ++(-13,0);
+
+    % Draw address bus arrow for odd bank
+    \draw[thick] (1.5,5) -- ++(-\arrowwidth,+\arrowheadheight) -- ++(\halfarrowwidth,0) -- ++(0,\arrowheight) coordinate(oddaddressstart)
+    (1.5,5) -- ++(\arrowwidth,\arrowheadheight) --
+    ++(-\halfarrowwidth,0) -- ++(0,\arrowheight) coordinate(oddaddressend);
+
+    % Draw address bus arrow for even bank
+    \draw[thick] (9.5,5) -- ++(-\arrowwidth,+\arrowheadheight) -- ++(\halfarrowwidth,0) -- ++(0,\arrowheight) coordinate(evenaddressstart)
+    (9.5,5) -- ++(\arrowwidth,\arrowheadheight) --
+    ++(-\halfarrowwidth,0) -- ++(0,\arrowheight) coordinate(evenaddressend);
+
+
+    % Draw address bus connection between even and odd bank
+    \draw[thick] (oddaddressstart) -- ++(-3.75,0)
+    (oddaddressend) -- (evenaddressstart) (evenaddressend) -- ++(1,0) -- ++(0,0.4) -- ++(-13,0);
+
+   %  Divider lines
+   \draw[dashed]
+   (0,0.5) -- (3,0.5) node[below right] {00001h}
+   (0,1) -- (3,1) node[below right] {00003h}
+   (0,1.5) -- (3,1.5) node[below right] {00005h}
+   (0,4.5) -- (3,4.5) node[above right] {FFFFFh};
+   \draw[dashed]
+   (8,0.5) -- (11,0.5) node[below right] {00000h}
+   (8,1) -- (11,1) node[below right] {00002h}
+   (8,1.5) -- (11,1.5) node[below right] {00004h}
+   (8,4.5) -- (11,4.5) node[above right] {FFFFEh};
+
+   % Key
+   \draw[thick] (3.1,2.5) circle (0.1) ++(0.1,0) -- ++(1.8,0) -- ++(0,-3) node[below] {$\overline{BHE}$};
+   \draw[thick] (11.1,2.5) circle (0.1) ++(0.1,0) -- ++(1.8,0) -- ++(0,-3) node[below] {$A_0$};
+
+   %  Nodes
+   \node[below left] at (1, 0) {$D_{15}$};
+   \node[below right] at (2, 0) {$D_8$};
+   \node[below left] at (9, 0) {$D_7$};
+   \node[below right] at (10, 0) {$D_0$};
+
+   \node[above] at ($(oddaddressend)!0.5!(evenaddressstart)+(0,0.5)$) {Address Bus ($A_{19}-A_0$)};
+\end{tikzpicture}
+\caption{Memory Bank Concept}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ccl}
+\hline
+BHE & A0 & Byte Transferred \\
+\hline
+0 & 0 & Both bytes using $D_0-D_{15}$ \\
+0 & 1 & Byte from odd bank $D_8-D_{15}$ \\
+1 & 0 & Byte from even bank $D_0-D_7$ \\
+1 & 1 & No operation \\
+\hline
+\end{tabular}
+\end{table}
+
+\pagebreak
+\large\textbf{Memory Access}\normalsize\\
+\textbf{CASE-1: Even-Aligned Address}\\[0.5em]
+If a 16-bit word data is stored at an \textbf{even} address:
+\begin{itemize}[label=\textbullet,parsep=0.25em]
+   \item The lower byte is in the low memory bank (even address).
+   \item The upper byte is in the high memory bank (odd address).
+\end{itemize}
+Both banks can be accessed simultaneously, allowing a 16-bit read/write in one cycle.
+
+\vspace{1em}
+\textbf{CASE-2: Odd-Aligned Address}\\[0.5em]
+If a 16-bit word data is stored at an \textbf{odd} address:
+\begin{itemize}[label=\textbullet,parsep=0.25em]
+   \item The lower byte is in the high memory bank (odd address).
+   \item The upper byte is in the low memory bank of the next word (even address).
+\end{itemize}
+
+This requires two memory cycles:
+\begin{itemize}[label=\textbullet,parsep=0.25em]
+   \item First cycle: Read/write from the high memory bank for the lower byte.
+   \item Second cycle: Read/write from the low memory bank of the next word for the upper byte.
+\end{itemize}
+Because data reading always starts from the even memory bank as the lower byte is connected to the even memory bank.
+
+
+
+% \pagebreak
+% \section*{Stack Segment and Procedure Mechanism}
+% What is the importance of Stack Segment while implementing procedure mechanism in 8086? What happens in the Stack segment when main procedure is calling another procedure or returning from a called procedure to main? Explain with examples using necessary diagrams.

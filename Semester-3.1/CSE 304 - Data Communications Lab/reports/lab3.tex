@@ -1,0 +1,117 @@
+{\large\textbf{Components:}}
+\begin{multicols}{2}
+   \begin{enumerate}
+      \item User Defined Bit synchronizer
+      \item NRZ Pulse Generator
+      \item Oscilloscope Visualizer
+      \item LED Frequency
+      \item Photodetector Pin
+      \item Low pass basal Filter
+      \item BER Analyzer
+      \item FSO Channel
+      \item Power Splitter 1:3
+      \item Optical Attenuator
+      \item Power Combiner 3:1
+   \end{enumerate}
+\end{multicols}
+
+\vspace{4ex}
+{\large\textbf{Objectives:}}
+\begin{enumerate}
+   \item To analyze the performance of FSO channel.
+   \item To analyze the impact of attenuation on FSO channels.
+   \item To measure the system's optical and electrical power levels.
+\end{enumerate}
+
+
+\vspace{4ex}
+{\large\textbf{Diagrams:}}\\
+\fontsize{9pt}{14pt}\selectfont
+
+\begin{figure}[th]
+   \centering
+   \includegraphics[width=\textwidth]{figures/lab3/Model.JPG}
+   \caption{Optical communication system with FSO channels}
+\end{figure}
+
+\textbf{Eye Diagram:}
+\begin{center}
+   \includegraphics[width=0.45\textwidth]{figures/lab3/Eye.png}
+\end{center}
+
+\pagebreak
+\textbf{Oscilloscope Visualizer}
+
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.45\textwidth]{figures/lab3/OSC1.png}&
+   \includegraphics[width=0.45\textwidth]{figures/lab3/OSC2.png}\\
+   \ccell{Transmitter side}&
+   \ccell{Receiver side}
+\end{tabularx}
+
+\begin{tabularx}{\textwidth}{XX}
+   \textbf{Optical Time Domain Visualizer}
+   &
+   \textbf{RF Spectrum Analyzer}
+\end{tabularx}
+
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.45\textwidth]{figures/lab3/OTDV.png}&
+   \includegraphics[width=0.45\textwidth]{figures/lab3/RF.png}\\
+   \ccell{Transmitter side}&
+   \ccell{Receiver side}
+\end{tabularx}
+
+\textbf{Power}
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.45\textwidth]{figures/lab3/PowerTx.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab3/PowerRx.JPG}\\
+   \ccell{Transmitter side}&
+   \ccell{Receiver side}
+\end{tabularx}
+
+\begin{center}
+   \includegraphics[width=0.45\textwidth]{figures/lab3/PowerTx-E.JPG}
+
+   Electrical Power (Receiver side)
+\end{center}
+
+{\large\textbf{Result:}}
+
+\begin{multicols}{2}
+\begin{tabular}[t]{lll}
+\textbf{Attenuation (dB)} & \textbf{Q-Factor} & \textbf{BER}\\
+   5 & 8.76 & 1.29E-19 \\
+   10 & 8.13 & 6.76E-16 \\
+   15 & 6.96 & 5.67E-12 \\
+   20 & 5.35 & 3.36E-8 \\
+   25 & 4.58 & 4.44E-6 \\
+\end{tabular}
+\begin{figure}[H]
+   \centering
+   \vspace{-1cm}
+   \begin{tikzpicture}[baseline]
+      \begin{axis}[
+         xlabel=Attenuation (dB),
+         ylabel=Q-Factor,
+         grid=major,
+         legend pos=north east
+      ]
+      \addplot[number,mark=*] coordinates {
+         (5,8.76)
+         (10,8.13)
+         (15,6.96)
+         (20,5.35)
+         (25,4.58)
+      };
+      \end{axis}
+   \end{tikzpicture}
+   \caption{Q-Factor vs Attenuation}
+\end{figure}
+\end{multicols}
+
+{\large\textbf{Discussion:}}
+
+The results demonstrate the significant impact of attenuation on the performance of the optical communication system. As attenuation increases, the Q-factor decreases, indicating a decline in signal quality. Correspondingly, the BER increases exponentially, reflecting a higher probability of errors in data transmission. 
+
+Despite the increasing attenuation leading to a decline in Q-factor and a rise in BER, FSO systems offer several advantages. They provide high bandwidth, immunity to electromagnetic interference, and rapid deployment without the need for physical cables. 

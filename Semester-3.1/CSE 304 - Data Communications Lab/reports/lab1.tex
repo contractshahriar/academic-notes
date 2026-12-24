@@ -1,0 +1,195 @@
+{\large\textbf{Components:}}\\
+
+\textbf{Pseudo-Random Bit Sequence Generator:}\\
+Generates a Pseudo Random Binary Sequence (PRBS) according to different operation modes. The bit sequence is designed to approximate the characteristics of random data.
+
+\vspace{2ex}
+\textbf{NRZ Pulse Generator:}\\
+Generates a Non Return to Zero (NRZ) coded signal.
+
+\vspace{2ex}
+\textbf{CW Laser:}\\
+Generates a continuous wave (CW) optical signal. 
+
+\vspace{2ex}
+\textbf{Mach-Zehnder Modulator:}\\
+Simulates a Mach-Zehnder modulator using an analytical model. 
+
+\vspace{2ex}
+\textbf{Oscilloscope Visualizer:}\\
+This visualizer allows the user to calculate and display electrical signals in the time domain. It can display the signal amplitude and autocorrelation. 
+
+\vspace{2ex}
+\textbf{Optical Power Meter:}\\
+This visualizer allows the user to calculate and display the average power of optical signals. It can also calculate the power for polarizations $X$ and $Y$. 
+
+\vspace{2ex}
+\textbf{Electrical Power Meter Visualizer:}\\
+This visualizer allows the user to calculate and display the average power of electrical signals. It can also calculate the $AC$ and $DC$ power. 
+
+\vspace{2ex}
+\textbf{Optical Spectrum Analyzer:}\\
+This visualizer allows the user to calculate and display optical signals in the frequency domain. It can display the signal intensity, power spectral density, phase, group delay and dispersion for polarizations $X$ and $Y$. 
+
+\vspace{2ex}
+\textbf{RF Spectrum Analyzer:}\\
+This visualizer allows the user to calculate and display electrical signals in the frequency domain. It can display the signal intensity, power spectral density and phase. 
+
+\vspace{2ex}
+\textbf{Optical Fiber:}\\
+The optical fiber component simulates the propagation of an optical field in a single-mode fiber with the dispersive and nonlinear effects taken into account by a direct numerical integration of the modified nonlinear Schrödinger (NLS) equation (when the scalar case is considered) and a system of two, coupled NLS equations when the polarization state of the signal is arbitrary. The optical sampled signals reside in a single frequency band, hence the name total field. The parameterized signals and noise bins are only attenuated. 
+
+\vspace{2ex}
+\textbf{Photodetector PIN:}\\
+PIN photodiode. 
+
+\vspace{2ex}
+\textbf{Low Pass Bessel Filter:}\\
+Filter with a Bessel frequency transfer function. 
+
+\vspace{2ex}
+\textbf{3R Regenerator:}\\
+This component regenerates an electrical signal. 
+
+\vspace{2ex}
+\textbf{BER Analyzer:}\\
+This visualizer allows the user to calculate and display the bit error rate (BER) of an electrical signal automatically. It can estimate the BER using different algorithms such as Gaussian and Chi-Squared and derive different metrics from the eye diagram, such as Q factor, eye opening, eye closure, extinction ratio, eye height, jitter, etc. It can also take in account Forward Error Correction (FEC), plot BER patterns and estimate system penalties and margins. 
+
+
+\vspace{4ex}
+{\large\textbf{Diagrams:}}\\
+\fontsize{9pt}{14pt}\selectfont
+
+\begin{figure}[th]
+   \centering
+   \includegraphics[width=\textwidth]{figures/lab1/Components.JPG}
+   \caption{Basic Optical Network Model}
+\end{figure}
+
+\pagebreak
+\textbf{BER Eye Diagram:}\\
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.45\textwidth]{figures/lab1/BER 10km.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab1/BER 20km.JPG}\\
+   \ccell{For 10km optical fiber length} &
+   \ccell{For 20km optical fiber length}\\
+   \includegraphics[width=0.45\textwidth]{figures/lab1/BER 30km.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab1/BER 40km.JPG}\\
+   \ccell{For 30km optical fiber length} &
+   \ccell{For 40km optical fiber length}\\
+   \includegraphics[width=0.45\textwidth]{figures/lab1/BER 50km.JPG}&   
+   \begin{tabular}{lll}
+      \textbf{Fiber length}&
+      \textbf{Max. Q Factor}&
+      \textbf{Min BER} \\
+      10km & 191.542 & 0\\
+      20km & 80.4902 & 0\\
+      30km & 47.6995 & 0\\
+      40km & 33.9045 & 2.85556e-252\\
+      50km & 26.6623 & 6.39144e-157\\
+   \end{tabular}\\
+   \ccell{For 50km optical fiber length}
+\end{tabularx}
+
+\pagebreak
+\textbf{Optical Spectrum:}\\[2ex]
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Optical Spectrum 10km.JPG}&
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Optical Spectrum 20km.JPG}\\
+   \ccell{For 10km optical fiber length} &
+   \ccell{For 20km optical fiber length}\\
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Optical Spectrum 30km.JPG}&
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Optical Spectrum 40km.JPG}\\
+   \ccell{For 30km optical fiber length} &
+   \ccell{For 40km optical fiber length}\\
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Optical Spectrum 50km.JPG}\\
+   \ccell{For 50km optical fiber length}
+\end{tabularx}
+
+\pagebreak
+\textbf{RF Spectrum:}\\[2ex]
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.435\textwidth]{figures/lab1/RF Spectrum 10km.JPG}&
+   \includegraphics[width=0.435\textwidth]{figures/lab1/RF Spectrum 20km.JPG}\\
+   \ccell{For 10km optical fiber length} &
+   \ccell{For 20km optical fiber length}\\
+   \includegraphics[width=0.435\textwidth]{figures/lab1/RF Spectrum 30km.JPG}&
+   \includegraphics[width=0.435\textwidth]{figures/lab1/RF Spectrum 40km.JPG}\\
+   \ccell{For 30km optical fiber length} &
+   \ccell{For 40km optical fiber length}\\
+   \includegraphics[width=0.435\textwidth]{figures/lab1/RF Spectrum 50km.JPG}\\
+   \ccell{For 50km optical fiber length}
+\end{tabularx}
+
+\pagebreak
+\textbf{Oscilloscope:}\\[1ex]
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Oscilloscope (10km,Tx).JPG}&
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Oscilloscope (10km,Rx).JPG}\\
+   \ccell{Transmitted (Tx) - 10km} &
+   \ccell{Received (Rx) - 10km}\\
+
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Oscilloscope (20km,Tx).JPG}&
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Oscilloscope (20km,Rx).JPG}\\
+   \ccell{Transmitted (Tx) - 20km} &
+   \ccell{Received (Rx) - 20km}\\
+
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Oscilloscope (30km,Tx).JPG}&
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Oscilloscope (30km,Rx).JPG}\\
+   \ccell{Transmitted (Tx) - 30km} &
+   \ccell{Received (Rx) - 30km}\\
+\end{tabularx}
+
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Oscilloscope (40km,Tx).JPG}&
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Oscilloscope (40km,Rx).JPG}\\
+   \ccell{Transmitted (Tx) - 40km} &
+   \ccell{Received (Rx) - 40km}\\
+
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Oscilloscope (50km,Tx).JPG}&
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Oscilloscope (50km,Rx).JPG}\\
+   \ccell{Transmitted (Tx) - 50km} &
+   \ccell{Received (Rx) - 50km}\\
+\end{tabularx}
+
+\vspace{10ex}
+\textbf{Power:}\\[2ex]
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Optical Power 10km.JPG}&
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Electrical Power 10km.JPG}\\
+   \ccell{Optical Power - 10km} &
+   \ccell{Electrical Power - 10km}\\
+
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Optical Power 20km.JPG}&
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Electrical Power 20km.JPG}\\
+   \ccell{Optical Power - 20km} &
+   \ccell{Electrical Power - 20km}
+\end{tabularx}
+
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Optical Power 30km.JPG}&
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Electrical Power 30km.JPG}\\
+   \ccell{Optical Power - 30km} &
+   \ccell{Electrical Power - 30km}\\
+
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Optical Power 40km.JPG}&
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Electrical Power 40km.JPG}\\
+   \ccell{Optical Power - 40km} &
+   \ccell{Electrical Power - 40km}\\
+
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Optical Power 50km.JPG}&
+   \includegraphics[width=0.435\textwidth]{figures/lab1/Electrical Power 50km.JPG}\\
+   \ccell{Optical Power - 50km} &
+   \ccell{Electrical Power - 50km}\\
+\end{tabularx}
+
+\vspace{6ex}
+\fontsize{11pt}{16.5pt}\selectfont
+{\large\textbf{Discussion:}}\\[1ex]
+In this lab, we examined a basic optical network model using various key components such as a Pseudo-Random Bit Sequence (PRBS) Generator, NRZ Pulse Generator, CW Laser, Mach-Zehnder Modulator, Optical Fiber, Photodetector PIN, and a variety of measurement tools (Oscilloscope, Optical Power Meter, BER Analyzer, etc.). The primary focus of the experiment was to analyze the performance of the optical communication system when the length of the optical fiber was varied (10 km, 20 km, 30 km, 40 km, and 50 km).
+
+\vspace{1ex}
+The CW Laser provided a continuous optical signal, which was modulated using the Mach-Zehnder Modulator to encode the data from the PRBS Generator. The modulated optical signal was transmitted through the optical fiber at different lengths, and we observed the impact on signal quality and performance at various stages of the system.
+
+\vspace{1ex}
+Overall, the experiment demonstrated that increasing the fiber length in an optical communication system leads to increased attenuation, dispersion, and noise, which degrade the quality of the transmitted signal. These effects manifest in various ways, including power loss, waveform distortion, and an increase in bit errors. For longer fiber lengths, such as 40 km and 50 km, signal regeneration and amplification become essential to maintain system performance.

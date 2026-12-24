@@ -1,0 +1,116 @@
+\chapter{Error Detection}
+
+\section{Cyclic Redundancy Check (CRC)}
+
+Consider a communication system that uses a Cyclic Redundancy Check (CRC) method with the polynomial function $x^4 + x^3 + 1$ to detect errors in a data transmission. A sender generates a CRC code for a 10-bit message using the polynomial function and appends it to the message. The entire message, including the CRC code, is then transmitted to the receiver. The 10-bit message is represented as $M = 1010101010$. Now, apply the CRC method to identify the actual transmitted bit string. Calculate the final data bits for the sender and receiver sides.
+
+
+\vspace{1em}
+\textbf{Given that,}\\[0.25em]
+   From the polynomial coefficients,\\
+   $1x^4 + 1x^3 + 0x^2 + 0x^1 + 1x^0$\\[0.5em]
+   $\therefore$ Divisor = $11001$
+
+\vspace{1em}
+\begin{minipage}[t]{0.48\textwidth}
+   \setlength{\tabcolsep}{1pt}
+   \textbf{Sender side,}\\[0.5em]
+   Highest degree is 4. Therefore we need to append 4 zeros to the message.\\[0.5em] 
+
+   \begin{tabular}{rllllllllllllll}
+      \cline{2-15}
+      11001 \hspace{0.25ex}\vrule&
+      1&0&1&0&1&0&1&0&1&0&\blue{0}&\blue{0}&\blue{0}&\blue{0}\\
+      &1&1&0&0&1 \\\cline{2-6}
+      &0&1&1&0&0&0 \\
+      &&1&1&0&0&1 \\\cline{3-7}
+      &&0&0&0&0&1&1&0&1&0 \\
+      &&&&&&1&1&0&0&1 \\\cline{7-11}
+      &&&&&&0&0&0&1&1&0&0&0 \\
+      &&&&&&&&&1&1&0&0&1 \\\cline{9-15}
+      &&&&&&&&&0&0&\red{0}&\red{0}&\red{1}&\red{0} \\
+   \end{tabular}
+
+   \vspace{2em}
+   Message: $M(x)$ = 1010101010\\
+   Remainder: $R(x)$ = 0010\\
+   $\therefore$ Transmitted Message: $T(x)$ = 1010101010\blue{0010}
+\end{minipage}
+\hfill\vrule\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\setlength{\tabcolsep}{1pt}
+\textbf{Receiver side,}\\[0.5em]
+The transmitted message will be receiver at the receiver side as 10101010100010\\[0.5em]
+
+\begin{tabular}{rllllllllllllll}
+   \cline{2-15}
+   11001 \hspace{0.25ex}\vrule&
+   1&0&1&0&1&0&1&0&1&0&0&0&1&0\\
+   &1&1&0&0&1 \\\cline{2-6}
+   &0&1&1&0&0&0 \\
+   &&1&1&0&0&1 \\\cline{3-7}
+   &&0&0&0&0&1&1&0&1&0 \\
+   &&&&&&1&1&0&0&1 \\\cline{7-11}
+   &&&&&&0&0&0&1&1&0&0&1 \\
+   &&&&&&&&&1&1&0&0&1 \\\cline{9-15}
+   &&&&&&&&&0&0&0&0&0&0 \\
+\end{tabular}
+
+\vspace{2em}
+Since the remainder is 0, there is no error in the transmission.
+\end{minipage}
+
+\pagebreak
+
+Consider a communication system that uses a Cyclic Redundancy Check (CRC) method to transmit a message 1100101 with the polynomial function $x^3 + 1$ to detect errors in data transmission. Use polynomial long division to determine the message that should be transmitted from the sender side. Next, corrupt the left-most third bit of the transmitted message and show that the error is detected by the receiver using the CRC technique.
+
+\vspace{1em}
+\textbf{Given that,}\\[0.25em]
+   From the polynomial coefficients,\\
+   $1x^3 + 0x^2 + 0x^1 + 1x^0$\\[0.5em]
+   $\therefore$ Divisor = $1001$
+
+   \vspace{1em}
+   \begin{minipage}[t]{0.48\textwidth}
+   \setlength{\tabcolsep}{1pt}
+   \textbf{Sender side,}\\[0.25em]
+   Highest degree is 3. Therefore we need to append 3 zeros to the message.\\[0.5em] 
+   \begin{tabular}{rllllllllllllll}
+      \cline{2-10}
+      1001 \hspace{0.25ex}\vrule&
+      1&1&0&0&1&0&1&\blue{0}&\blue{0}&\blue{0}\\
+      &1&0&0&1 \\\cline{2-6}
+      &0&1&0&1&1 \\
+      &&1&0&0&1 \\\cline{3-7}
+      &&&&1&0&0&1 \\
+      &&&&1&0&0&1 \\\cline{5-11}
+      &&&&0&0&0&0&0&0&0 \\
+   \end{tabular}
+
+   $\therefore$ Message: $M(x)$ = 1100101\\
+   Remainder: $R(x)$ = 000\\
+   $\therefore$ Transmitted Message: $T(x)$ = 1100101\blue{000}
+\end{minipage}
+\hfill\vrule\hfill
+\begin{minipage}[t]{0.48\textwidth}
+   \textbf{Receiver side,}\\[0.25em]
+   Corrupt the left-most third bit of the transmitted message.\\
+   $\therefore$ Received Message: $R(x)$ = 11\red{1}0101000\\[0.5em]
+
+   \setlength{\tabcolsep}{1pt}
+   \begin{tabular}{rllllllllllllll}
+      \cline{2-11}
+      1001 \hspace{0.25ex}\vrule&
+      1&1&1&0&1&0&1&\blue{0}&\blue{0}&\blue{0}\\
+      &1&0&0&1 \\\cline{2-6}
+      &0&1&1&1&1 \\
+      &&1&0&0&1 \\\cline{3-7}
+      &&0&1&1&0&0 \\
+      &&&1&0&0&1 \\\cline{4-8}
+      &&&0&1&0&1&0 \\
+      &&&&1&0&0&1 \\\cline{5-10}
+      &&&&0&0&1&1&0&0 \\
+      &&&&&&1&0&0&1 \\\cline{7-11}
+      &&&&&&0&1&0&1&0 \\
+   \end{tabular}
+\end{minipage}

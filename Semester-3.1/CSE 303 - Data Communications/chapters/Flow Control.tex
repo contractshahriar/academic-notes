@@ -1,0 +1,80 @@
+\chapter{Flow Control}
+
+\section{Stop and Wait ARQ Protocol}
+\begin{itemize}
+    \item Idea of stop-and-wait protocol is straightforward.
+    \item Sender waits for an acknowledgement before transmitting the next frame.
+    \item If the acknowledgement does not arrive after a certain period of time, the sender times out and retransmits the original frame.
+\end{itemize}
+
+\vspace{2em}
+\begin{center}
+
+\includegraphics[width=0.5\textwidth]{figures/StopNWait.png}
+\end{center}
+
+\vspace{2em}
+\subsection*{Problems of Stop-and-Wait Protocol}
+\begin{enumerate}
+    \item \textbf{Problems due to lost frame.} \gray{|} \ figure (b)
+    \begin{itemize}
+        \item Sender waits for ACK for an infinite amount of time.
+        \item Receiver waits for data for an infinite amount of time.
+    \end{itemize}
+    \item \textbf{Problems due to lost ACK.} \gray{|} \ figure (c)
+    \begin{itemize}
+        \item Sender waits for an infinite amount of time for ACK.
+    \end{itemize}
+    \item \textbf{Problems due to delayed ACK/data.} \gray{|} \ figure (d)
+    \begin{itemize}
+        \item After timeout on the sender side, a delayed ACK might be wrongly considered as ACK of some other data packet.
+    \end{itemize}
+\end{enumerate}
+
+\pagebreak
+
+\section{Go-Back-N ARQ}
+\begin{itemize}
+    \item Allows multiple frames to be sent at once before receiving an acknowledgment.
+    \item The number of frames that can be sent depends on the window size of the sender.
+    \item The frames are numbered in a sequential manner.
+    \item If the acknowledgment of a frame is not received within an agreed-upon time period, all frames in the current window are retransmitted.
+\end{itemize}
+
+\vspace{2em}
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.46\textwidth}
+        \includegraphics[width=\textwidth]{figures/GoBackNARQ1.png}
+        \caption{}
+    \end{subfigure}%
+    \hfill
+    \begin{subfigure}{0.46\textwidth}
+        \includegraphics[width=\textwidth]{figures/GoBackNARQ2.png}
+        \caption{}
+    \end{subfigure}
+    
+    \begin{subfigure}{0.46\textwidth}
+        \includegraphics[width=\textwidth]{figures/GoBackNARQ3.png}
+        \caption{}
+    \end{subfigure}%
+    \hfill
+    \begin{subfigure}{0.46\textwidth}
+        \includegraphics[width=\textwidth]{figures/GoBackNARQ4.png}
+        \caption{}
+    \end{subfigure}
+\end{figure}
+
+
+\section{Selective Repeat ARQ}
+\begin{itemize}
+    \item Only the lost/corrupted frames are retransmitted while the correct frames are received and buffered.
+    \item Receiver keeps track of sequence numbers for only the missing frames.
+    \item Sender retransmits only the specific frames for which it receives a NACK from the receiver.
+\end{itemize}
+
+\vspace{2em}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/SelectiveRepeatAGQ.png}
+\end{figure}

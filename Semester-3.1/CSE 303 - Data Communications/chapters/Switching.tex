@@ -1,0 +1,45 @@
+\chapter{Switching}
+
+\section{Circuit Switching}
+Circuit switching is a method of communication that involves three main phases:
+
+\subsubsection{Establishing a Circuit}
+\begin{itemize}
+   \item A logical connection is created between the two endpoints.
+   \item A dedicated path is established for data transmission.
+   \item Resources at intermediate switches are reserved for the duration of the communication.
+\end{itemize}
+
+\subsubsection{Transferring the Data}
+\begin{itemize}
+   \item Once the connection is established, the entire data stream travels over the dedicated path from the sender to the receiver.
+\end{itemize}
+
+\subsubsection{Disconnecting the Circuit}
+\begin{itemize}
+   \item After the data transfer is complete, the established connection is disconnected.
+\end{itemize}
+
+\vspace{2ex}
+\begin{figure}[th]
+   \centering
+   \includegraphics[width=0.5\textwidth]{figures/Circuit Switching.png}
+   \caption{Circuit Switching}
+\end{figure}
+
+\section{Packet Switching}
+Packet switching enhances efficiency and flexibility in data transmission by utilizing the network's resources more effectively.
+
+\subsubsection{Process of Packet Switching}
+\begin{itemize}
+   \item The complete message is divided into smaller packets in a process called packetization.
+   \item These smaller packets are transmitted individually over the network, allowing them to take different paths to the destination.
+   \item This method enables pipelining, which reduces the overall transmission time for the entire message.
+\end{itemize}
+
+\vspace{2ex}
+\begin{figure}[th]
+   \centering
+   \includegraphics[width=0.5\textwidth]{figures/Packet Switching.png}
+   \caption{Packet Switching}
+\end{figure}

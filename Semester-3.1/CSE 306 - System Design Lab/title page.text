@@ -1,0 +1,45 @@
+\begin{titlepage}
+   \normalsizex
+   \begin{mdframed}[linewidth=3pt, innerlinewidth=1pt, leftmargin=0.5cm, rightmargin=0.5cm, innertopmargin=0.5cm, innerbottommargin=0.5cm, linecolor=UAPPurple, innerlinecolor=UAPBlue]
+   \begin{center}
+      \includegraphics[width=0.25\textwidth]{figures/uap_logo.png} \\[1cm]
+   
+      \textbf{\LARGE \textcolor{UAPPurple}{UNIVERSITY OF ASIA PACIFIC}} \\[0.5cm]
+      \textbf{\Large \textcolor{UAPBlue}{DEPARTMENT OF COMPUTER SCIENCE \& ENGINEERING}}
+   
+      \vspace{1cm}
+      {\textbf{Course Title:} Microprocessors \& Assembly
+      \hspace{0.5cm}
+      \textbf{Course Code:} CSE-311}
+   
+      \vspace{2cm}
+      \Huge\textcolor{UAPBlue}{\pattayax{Assignment on}}\normalsizex \\[1em]
+      \textbf{\Large Comparison of Intel Microprocessors} \\[0.5cm]
+      
+      % \vspace{2cm}
+      % \textbf{\large Submitted by:}\\[1em]
+      % \begin{tabular}{ll}
+      %    22101043 &: Umme Kulsum Surovi \\
+      % \end{tabular}
+   
+      % \vspace{1cm}
+      % \textbf{\large Submitted to:}\\[1em]
+      % \textbf{Shaila Rahman} \\
+      % Assistant Professor, \\
+      % Department of Computer Science \& Engineering, \\
+      % University of Asia Pacific \\[2cm]
+
+      \vspace{6.8cm}
+      \begin{tabularx}{\textwidth}{lXr}
+         \textbf{Submitted by} && \textbf{Submitted to} \\
+         Shahriar Arefin && Shaila Rahman \\
+         Reg: 22101040 && Assistant Professor \\
+         Section: A && Department of CSE \\
+         && University of Asia Pacific \\
+      \end{tabularx}
+   
+      \vspace{1cm}
+      \textbf{\large Submitted on:} 15 December 2024
+   \end{center}
+   \end{mdframed}
+\end{titlepage}

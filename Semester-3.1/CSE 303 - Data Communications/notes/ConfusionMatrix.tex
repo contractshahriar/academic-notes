@@ -1,0 +1,59 @@
+\chapter{Confusion Matrix}
+
+
+\section*{Confusion Matrix and Evaluation Metrics}
+
+A \textbf{confusion matrix} is a tool used in machine learning to evaluate the performance of a classification model. It compares the predicted labels from the model with the true labels from the dataset. For binary classification, the confusion matrix has four main components:
+
+\[
+\begin{array}{|c|c|c|}
+\hline
+ & \textbf{Predicted: 1} & \textbf{Predicted: 0} \\
+\hline
+\textbf{Actual: 1} & \text{True Positive (TP)} & \text{False Negative (FN)} \\
+\hline
+\textbf{Actual: 0} & \text{False Positive (FP)} & \text{True Negative (TN)} \\
+\hline
+\end{array}
+\]
+
+Where:
+\begin{itemize}
+    \item \textbf{True Positive (TP)}: The number of instances where the model correctly predicted the positive class (class 1).
+    \item \textbf{False Positive (FP)}: The number of instances where the model incorrectly predicted the positive class (class 1) when the true class was negative (class 0).
+    \item \textbf{True Negative (TN)}: The number of instances where the model correctly predicted the negative class (class 0).
+    \item \textbf{False Negative (FN)}: The number of instances where the model incorrectly predicted the negative class (class 0) when the true class was positive (class 1).
+\end{itemize}
+
+The confusion matrix allows us to derive several key performance metrics:
+
+\begin{itemize}
+    \item \textbf{Accuracy}: The overall percentage of correct predictions.
+    \[
+    \text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+    \]
+    \item \textbf{Positive Predictive Value} (Precision): The proportion of true positives out of all positive predictions.
+    \[
+    \text{Precision} = \frac{TP}{TP + FP}
+    \]
+    \item \textbf{True Positive Rate} (Recall or Sensitivity): The proportion of true positives out of all actual positives.
+    \[
+    \text{Recall} = \frac{TP}{TP + FN}
+    \]
+    \item \textbf{Negative Predictive Value} (NPV): The proportion of true positives out of all positive predictions.
+    \[
+    \text{NPV} = \frac{TN}{TN + FN}
+    \]
+    \item \textbf{True Negative Rate} (Specificity): The proportion of true negatives out of all actual negatives.
+    \[
+    \text{Specificity} = \frac{TN}{TN + FP}
+    \]
+    \item \textbf{False Positive Rate}: The proportion of actual negatives that were incorrectly classified as positives.
+    \[
+    \text{False Positive Rate} = \frac{FP}{FP + TN}
+    \]
+    \item \textbf{F1-Score}: The harmonic mean of precision and recall, balancing both metrics.
+    \[
+    \text{F1-Score} = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+    \]
+\end{itemize}

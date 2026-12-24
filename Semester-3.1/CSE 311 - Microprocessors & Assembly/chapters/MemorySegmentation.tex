@@ -1,0 +1,114 @@
+\chapter{8086 Memory Segmentation}
+The 8086 microprocessor employs a memory segmentation model to divide its 1 MB memory into smaller, logical sections called segments. This segmentation optimizes memory management by allocating distinct regions for program instructions, data, and stack operations, ensuring efficient organization and faster access.
+
+
+\section{Memory Capacity and Addressing}
+Intel 8086 has 20 lines address bus, allowing it to address up to \red{2\textsuperscript{\scriptsize20}} bytes (1 MB) of memory. These 20-bit addresses are too big to fit in a 16-bit register. The 8086 gets around this problem by partitioning its memory in segments. Each segment consists of a block of \red{2\textsuperscript{\scriptsize16}} (64 KB) consecutive memory bytes, defined by a 16-bit segment number, ranging from 0000h to FFFFh, called offset, where 0000h marks the first byte, and FFFFh represents the last byte of the segment. Addresses are represented as logical addresses in the format:
+\begin{center}
+\lstinline|<Segment>:<Offset>|
+\end{center}
+
+To convert this 16-bit address into 20-bit physical address, the BIU appends 0H to the LSBs of the address after shifting the segment value left by 4 bits and adds the offset value.
+
+\textbf{Example:}
+Segment = 2222H, Offset = 0016H \quad $\therefore$
+Physical Address = 2222H $\times$ 10H $+$ 0016H = 22236H
+
+\section{Segment Registers}
+The segment registers are 16-bit registers that hold the base address of a segment. The base address is the starting address of the segment, and it is used to calculate the physical address of a memory location.
+
+\subsection{Code Segment (CS)}
+\begin{itemize}
+   \item Declaration syntax: \lstinline|.CODE|
+    \item The CS register holds the base address of the code segment, which contains the instructions that the processor executes.
+    \item The IP (\textbf{Instruction Pointer}) points to the next instruction to be executed within the code segment.
+\end{itemize}
+
+\subsection{Data Segment (DS)}
+\begin{itemize}
+    \item Declaration syntax: \lstinline|.DATA|
+    \item The DS register holds the base address of the data segment, which contains the data that the program uses.
+    \item The BX (\textbf{Base Register}), a general-purpose register, is often used to store the base address of data structures within the data segment.
+    \item The SI (\textbf{Source Index}) register is used to point to memory locations in the data segment. By incrementing the contents of SI, we can easily access consecutive memory locations.
+    \item The DI (\textbf{Destination Index}) register is sometimes used to point to memory locations in the data segment, but primarily associated with ES for string instructions.
+\end{itemize}
+
+\subsection{Extra Segment (ES)}
+\begin{itemize}
+    \item The ES register holds the base address of the extra segment, used for additional or auxiliary data outside the main program.
+    \item The DI (\textbf{Destination Index}) register is used to point to memory locations in the extra segment for efficient string manipulation.
+\end{itemize}
+
+\subsection{Stack Segment (SS)}
+\begin{itemize}
+    \item Declaration syntax: \lstinline|.STACK size| \quad for example: \lstinline|.STACK 100H|
+    \item The SS register holds the base address of the stack segment, which is used for storing data temporarily while the program executes.
+    \item The SP (\textbf{Stack Pointer}) points to the top of the stack within the stack segment.
+    \item The BP (\textbf{Base Pointer}) register is used primarily to access data on the stack. However, unlike SP, we can also use BP to access data in the other segments.
+\end{itemize}
+
+\section{Advantages of Memory Segmentation}
+The segmentation model offers several benefits, including:
+
+\begin{enumerate}
+   \item Efficient Memory Management: Enables better organization and utilization of memory.
+   \item Faster Execution: Provides faster access to memory locations.
+   \item Multiprogramming Support: Simplifies switching between programs.
+   \item Logical Separation: Keeps code, data, and stack in separate areas for better control.
+\end{enumerate}
+
+\vspace{2em}
+\begin{center}
+   \large
+   \textbf{Example}
+\end{center}
+
+\begin{enumerate}[leftmargin=*, label=\textbf{Q\arabic*}.]
+   \item \textbf{The contents of the following registers are: \ 
+   CS = 1111H, DS = 3333H, SS = 2526H, IP = 1232H, SP = 1100H, DI = 0020H\newline
+   Calculate the corresponding physical addresses for
+   the address bytes in CS, DS and SS.}
+
+   \vspace{1em}
+   \textbf{Code segment:}
+   \begin{itemize}[leftmargin=*]
+      \item The base address of the code segment is 1111H
+      \item The physical address is 1111H $\times$ 10H + 1232H = 12342H
+   \end{itemize}
+
+   \vspace{1em}
+   \textbf{Data segment:}
+   \begin{itemize}[leftmargin=*]
+      \item The base address of the data segment is 3333H
+      \item The physical address is 3333H $\times$ 10H + 0020H = 33350H
+   \end{itemize}
+
+   \vspace{1em}
+   \textbf{Stack segment:}
+   \begin{itemize}[leftmargin=*]
+      \item The base address of the stack segment is 2526H
+      \item The physical address is 2526H $\times$ 10H + 1100H = 26360H
+   \end{itemize}
+
+   \vspace{2em}
+   \item \textbf{If the total memory size of a microprocessor is 1MB, then how many segments of 64KB in size are possible?}\\[1em]
+   Given,\\[3pt]
+   The total memory size is 1MB = $2^{20}$ bytes\\[3pt]
+   The size of each segment is 64KB = $2^{16}$ bytes\\[5pt]
+   $\therefore$ Number of segments possible $= \frac{\text{Total memory size}}{\text{Size of each segment}} = \frac{2^{20}}{2^{16}} = 2^{4} = 16$
+\end{enumerate}
+
+
+\vspace{2em}
+\textbf{Good to know:}
+\begin{itemize}
+   \item 2\textsuperscript{10} = 1024, which equals 1 kilobyte (KB).
+   \item 2\textsuperscript{20} = 1048576, which equals 1 megabyte (MB).
+   \item 2\textsuperscript{30} = 1073741824, which equals 1 gigabyte (GB).
+   \item 2\textsuperscript{40} = 1099511627776, which equals 1 terabyte (TB).
+\end{itemize}
+
+Example:
+2\textsuperscript{16} = 2\textsuperscript{6} $\times$ 2\textsuperscript{10} = 64 $\times$ 1KB = 64KB
+\quad\quad
+2\textsuperscript{32} = 2\textsuperscript{2} $\times$ 2\textsuperscript{30} = 4 $\times$ 1GB = 4GB

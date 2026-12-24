@@ -1,0 +1,9 @@
+# HTML Tables Tutorial ## Basic Structure Tables in HTML are created using the following tags: - `
+<table>
+   ` - Defines a table - `
+   <tr>
+      ` - Defines a table row - `
+      <th>` - Defines a table header cell - `</th>
+      <td>` - Defines a table data cell ## Example Code</td>
+   </tr>
+</table>

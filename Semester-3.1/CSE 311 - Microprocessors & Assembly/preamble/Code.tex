@@ -1,0 +1,37 @@
+\usepackage{listings}
+
+% Custom assembly language definitions
+\lstdefinelanguage[x86]{Assembler}%
+{
+   morekeywords={MOV,ADD,SUB,MUL,DIV,CMP,LOOP,INT,INC,DEC,LEA,PROC,ENDP,DB,DW,END,J__,Jxx,JMP,JG,JGE,JL,JLE,JE,JZ,JNE,JNZ,AND,OR,XOR,NOT,OPCODE,SHL,SHR,SAL,SAR,CODE,DATA,STACK}, % Instructions
+   morekeywords=[2]{AX,AL,AH,BX,BL,BH,CX,CL,CH,DX,DL,DH,DS,ES,CS,SS,SP,BP,SI,DI,destination,source,segment,offset,Segment,Offset,size}, % Registers
+   morekeywords=[3]{SKIP}, % Labels
+   sensitive=true,
+   morecomment=[l]{;}, % Define `;` as the line comment delimiter
+   morestring=[b]",
+   morestring=[b]',
+}
+
+% Configure the listings package
+\lstset{
+    language=[x86]Assembler,
+    basicstyle=\ttfamily\small\color{codeblack},
+    keywordstyle=\color{keyword},
+    keywordstyle=[2]\color{number},
+    keywordstyle=[3]\color{function},
+    commentstyle=\color{comment}\itshape,
+    stringstyle=\color{string},
+    numbers=left,
+    numberstyle=\color{divider},
+    stepnumber=1,
+    numbersep=10pt,
+    frame=single,
+    rulecolor=\color{border},
+    tabsize=4,
+    captionpos=b,
+    breaklines=true,
+    breakatwhitespace=false,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+}

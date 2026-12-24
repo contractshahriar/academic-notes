@@ -1,0 +1,33 @@
+\chapter{Multiplexing}
+
+\section{FDM vs TDM}
+\begin{tabularx}{\textwidth}{|p{3cm}|X|X|}
+   \hline
+   \textbf{Topics} & \textbf{FDM (Frequency Division Multiplexing)} & \textbf{TDM (Time Division Multiplexing)} \\ \hline
+   \textbf{How the Bandwidth Is Occupied} & Divides the available bandwidth into multiple frequency channels, each carrying a signal. & Allocates the entire bandwidth to one user at a time in sequential time slots. \\ \hline
+   \textbf{Signal Types} & Analog signals are typically used. & Digital signals are commonly used, though analog can be converted. \\ \hline
+   \textbf{Flexibilities} & Less flexible since changes in frequency allocation can cause interference. & More flexible as time slots can be dynamically assigned based on demand. \\ \hline
+   \textbf{Interferences} & Susceptible to cross-talk and adjacent channel interference. & Minimal interference as only one user transmits at a time. \\ \hline
+   \textbf{Efficiencies} & Efficient for continuous data streams. & Efficient for bursty data traffic. \\ \hline
+   \textbf{Latencies} & Low latency due to continuous transmission. & Higher latency due to time-slot waiting. \\ \hline
+   \textbf{Constructions} & Complex construction requiring precise filters and oscillators. & Simpler construction using timing circuits. \\ \hline
+   \textbf{Required Inputs} & Requires carrier frequencies and modulating signals. & Requires synchronization and time-slot management. \\ \hline
+\end{tabularx}
+
+
+\vspace{1em}
+
+\section{Difference between DWDM and CWDM}
+\begin{tabularx}{\textwidth}{|l|X|X|}
+   \hline
+   \textbf{Key Factors} & \textbf{DWDM (Dense WDM)} & \textbf{CWDM (Coarse WDM)} \\ \hline
+   \textbf{Principle} & Uses closely spaced wavelengths (0.8 nm or less) to transmit high-capacity data. & Uses widely spaced wavelengths (20 nm typical) for cost-effective data transmission. \\ \hline
+   \textbf{Cost} & High due to complex components and infrastructure. & Low due to simpler components and setup. \\ \hline
+   \textbf{Distance} & Suitable for long-haul networks with amplification. & Suitable for short to medium distances. \\ \hline
+   \textbf{Capacity} & High capacity, supports up to 80+ channels. & Lower capacity, typically up to 16 channels. \\ \hline
+   \textbf{Data Rates} & Supports higher data rates (up to 400 Gbps per channel). & Supports moderate data rates. \\ \hline
+   \textbf{Scalability} & Highly scalable for future network growth. & Limited scalability due to wider channel spacing. \\ \hline
+   \textbf{Complexity} & Requires complex infrastructure, including amplifiers and temperature-controlled lasers. & Simpler infrastructure, passive components. \\ \hline
+   \textbf{Applications} & Used in long-haul, metro, and high-capacity networks. & Used in metro and enterprise access networks. \\ \hline
+   \textbf{Energy Efficiency} & Consumes more power due to active components. & More energy-efficient with passive components. \\ \hline
+\end{tabularx}

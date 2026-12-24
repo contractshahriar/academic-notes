@@ -1,0 +1,103 @@
+\section{Flag Register}
+
+A flag is a flip flop which indicates some conditions produced by the execution of an instruction or controls certain operations of the EU.
+
+In 8086 The EU contains:
+\begin{itemize}
+   \item 16 bit flag register. 9 of them are \textbf{active} flags and remaining 7 are \textbf{undefined}.
+   \item 6 are \textbf{status} flags (indicates some conditions) and the remaining 3 are \textbf{control} flags.
+\end{itemize}
+
+\begin{center}
+   \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+      \multicolumn{1}{c}{15} &
+      \multicolumn{1}{c}{14} &
+      \multicolumn{1}{c}{13} &
+      \multicolumn{1}{c}{12} &
+      \multicolumn{1}{c}{11} &
+      \multicolumn{1}{c}{10} &
+      \multicolumn{1}{c}{9} &
+      \multicolumn{1}{c}{8} &
+      \multicolumn{1}{c}{7} &
+      \multicolumn{1}{c}{6} &
+      \multicolumn{1}{c}{5} &
+      \multicolumn{1}{c}{4} &
+      \multicolumn{1}{c}{3} &
+      \multicolumn{1}{c}{2} &
+      \multicolumn{1}{c}{1} &
+      \multicolumn{1}{c}{0}\\\hline
+      U & U & U & U & OF & DF & IF & TF & 
+      SF & ZF & U & AF & U & PF & U & CF
+      \\\hline
+   \end{tabular}
+\end{center}
+
+\subsection{The Status Flags}
+
+\subsubsection{Carry Flag (CF)}
+CF is 1 if there is a carry out from the most significant bit (MSB) on \textbf{addition}, or there is a borrow into the MSB on \textbf{subtraction}; otherwise, it is 0.
+% CF is also affected by shift and rotate Instructions.
+
+\subsubsection{Parity Flag (PF)}
+PF = 1 if the low byte of a result has all 0 bits or even number of 1 bits (even parity). It is 0 if the low byte has odd parity.
+
+\subsubsection{Auxiliary Carry Flag (AF)}
+AF = 1 if there is a carry out from bit 3 on addition, or a borrow into bit 3 on subtraction (bit 3 $\to$ 4th bit to 5th bit).
+
+\subsubsection{Zero Flag (ZF)}
+ZF = 1 for a zero result, and ZF = 0 for a nonzero result.
+
+\subsubsection{Sign Flag (SF)}
+SF = 1 if the MSB of a result is 1; it means the result is negative if you are giving a \red{signed} interpretation. SF = 0 if the MSB is 0 .
+
+\subsubsection{ Overflow Flag (OF)}
+OF = 1 if signed overflow occurred, otherwise it is 0.
+
+\begin{example}
+   Let \texttt{AL=FFH} and \texttt{BL=FFH} show the change of flags after this instruction: \texttt{ADD AL,BL}
+
+\begin{tabular}{lll}
+   \begin{tabular}{ccccccccc}
+         & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+     (+) & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\\cline{1-9}
+     1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 0
+   \end{tabular}
+   &
+   \begin{tabular}{ll}
+      CF=1 & there is a carry 1 in MSB \\
+      PF=0 & the low-byte of result has 7 1(s) \\
+      AF=1 & there is a carry out from bit 3 \\
+   \end{tabular}
+   &
+   \begin{tabular}{ll}
+      ZF=0 & the result is nonzero \\
+      SF=1 & the sign bit is 1 \\
+      0F=0 & there is no signed overflow \\
+   \end{tabular}
+\end{tabular}
+\end{example}
+
+\vspace{1ex}
+\begin{example}
+   Let \texttt{AL=80H} and \texttt{BL=80H} show the change of flags after this instruction: \texttt{ADD AL,BL}
+
+\begin{tabular}{lll}
+   \begin{tabular}{ccccccccc}
+         & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+     (+) & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\\cline{1-9}
+     1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0
+   \end{tabular}
+%    &
+%    \begin{tabular}{ll}
+%       CF=1 & there is a carry 1 in MSB \\
+%       PF=0 & the low-byte of result has 7 1(s) \\
+%       AF=1 & there is a carry out from bit 3 \\
+%    \end{tabular}
+%    &
+%    \begin{tabular}{ll}
+%       ZF=0 & the result is nonzero \\
+%       SF=1 & the sign bit is 1 \\
+%       0F=0 & there is a carry out from bit 3 \\
+   % \end{tabular}
+\end{tabular}
+\end{example}

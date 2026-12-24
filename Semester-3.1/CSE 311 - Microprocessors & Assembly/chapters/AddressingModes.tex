@@ -1,0 +1,324 @@
+\chapter{Addressing Modes}
+
+Addressing mode is the way to fetch the operands that are needed for instruction execution. This is defined by the instruction itself.
+
+There are five categories of addressing modes in microprocessors, each serving a specific purpose in instruction execution. These categories are:
+
+\section{Register and Immediate Addressing Modes}
+
+\subsection{Register Addressing Mode}
+In this mode, the operands are registers. The instruction directly specifies the register to be used.
+
+\textbf{\textit{Declaration syntax:}}
+\lstinline|<Opcode> <DestReg>,<SourceReg>|
+
+\textbf{\textit{Example:}}
+\texttt{MOV AX,BX} \quad \texttt{ADD AL,BL}
+
+\vspace{0.5em}
+\subsection{Immediate Addressing Mode}
+In this mode, the data is specified as an 8-bit or 16-bit immediate value.
+
+\textbf{\textit{Declaration syntax:}} \lstinline|<Opcode> <DestReg>,<ImmediateValue>|
+
+\textbf{\textit{Example:}}
+\texttt{MOV AL,8H} \quad \texttt{MOV BX,1234H}
+
+
+\section{Memory Addressing Mode}
+In this mode, the operand is specified as a 16-bit offset/effective address (EA). The instruction specifies the memory address, and the processor fetches the operand from that location. So it needs time to calculate the memory address. Accessing is slower compared to category one.
+
+\subsection{Direct Addressing Mode}
+In this mode, the 16-bit effective address at which the data operand is stored is given directly in the instruction.
+
+\textbf{\textit{Declaration syntax:}}
+\lstinline|<Opcode> <DestReg>,<EA>|
+
+\textbf{\textit{Example:}}
+\texttt{MOV AX,[1234H]}
+
+
+The square brackets around 1234H denotes the content of the memory location.
+
+\vspace{0.5em}
+\subsection{Register Indirect Addressing Mode}
+In this mode, the name of the register which holds the effective address is specified in the instruction.
+
+\textbf{\textit{Declaration syntax:}}
+\lstinline|<Opcode> <DestReg>,<BX/BP/SP/SI/DI>| \quad\quad
+\textbf{\textit{Physical Address:}}
+DS $\times$ 10H + (BX/BP/SP/SI/DI)
+
+\textbf{\textit{Example:}}
+\texttt{MOV AX,[BX]}
+
+\vspace{0.5em}
+\subsection{Based Addressing Mode}
+In this mode, BX or BP is used to hold the base value of the effective address and a 8-bit signed or 16-bit unsigned displacement is specified in the instruction.
+
+\textbf{\textit{Declaration syntax:}}
+\lstinline|<Opcode> <DestReg>,<BX/BP+displacement>| \quad\quad
+\textbf{\textit{Physical Address:}}
+DS $\times$ 10H + (BX/BP + disp)
+
+\textbf{\textit{Example:}}
+\texttt{MOV AX,[BX+08H]} \quad \texttt{ADD CL,[BP+08H]}
+
+\vspace{0.5em}
+\subsection{Indexed Addressing Mode}
+In this mode, SI or DI is used to hold an index value for memory data and a 8-bit signed or 16-bit unsigned displacement is specified in the instruction.
+
+\textbf{\textit{Declaration syntax:}}
+\lstinline|<Opcode> <DestReg>,<SI/DI+displacement>|
+
+\textbf{\textit{Physical Address:}}
+DS $\times$ 10H + (SI/DI + disp)
+
+\textbf{\textit{Example:}}
+\texttt{MOV BX,[SI+08H]}, \texttt{ADD AL,[DI+0A2H]}
+
+\vspace{0.5em}
+\subsection{Based-Indexed Addressing Mode}
+In this mode, the effective address is computed from the sum of a base register (BX or BP) and an index register (SI or DI) and a displacement.
+
+\textbf{\textit{Declaration syntax:}}
+\lstinline|<Opcode> <DestReg>,<BX/BP+SI/DI+displacement>|
+
+\textbf{\textit{Physical Address:}}
+DS $\times$ 10H + (BX/BP + SI/DI + disp)
+
+\textbf{\textit{Example:}}
+\texttt{MOV AX,[BX+SI+4H]} \quad \texttt{MOV AX,[BP+DI+0AH]}
+
+\vspace{0.5em}
+\subsection{String Addressing Mode}
+String instructions are implicit, meaning the operand is hidden from the instruction. The effective address of the source data is stored in SI register and the effective address of the destination is stored in DI register.
+
+\textbf{\textit{Default:}} The effective address of source is computed as \textbf{DS:SI}, and the effective address of destination is computed as \textbf{ES:DI}.
+
+\textbf{\textit{Declaration syntax:}}
+\lstinline|<Opcode>|
+
+\textbf{\textit{Physical Address:}}
+Source: DS $\times$ 10H + SI \quad and \quad Destination: ES $\times$ 10H + DI
+
+\textbf{\textit{Example:}}
+\texttt{MOVSB}, \quad \texttt{MOVSW}, \quad \texttt{CMPSB}
+
+
+\section{I/O Addressing Mode}
+In I/O addressing mode, the port address is specified by the instruction as an immediate value or using a particular register DX. There are two types of I/O instructions:
+
+\subsection{Direct I/O Addressing Mode}
+In this mode, a 8-bit port address is directly specified in the instruction.
+
+\textbf{\textit{Declaration syntax:}}
+\lstinline|<Opcode> <DestReg>,<PortAddress>|
+
+\textbf{\textit{Example:}}
+\texttt{IN AL,[10H]}
+
+\subsection{Indirect I/O Addressing Mode}
+In this mode, the port address is stored in the DX register.
+
+\textbf{\textit{Declaration syntax:}}
+\lstinline|<Opcode> <DestReg>,DX|
+
+\textbf{\textit{Example:}}
+\texttt{IN AL,DX}
+
+
+\section{Relative Addressing Mode}
+In this mode, the effective address of a program instruction is specified relative to the instructions Pointer (IP) by a 8-bit signed or 16-bit unsigned displacement.
+
+\textbf{\textit{Declaration syntax:}}
+\lstinline|<Opcode> <DestReg>,<displacement>|
+
+\textbf{\textit{Physical Address:}}
+CS $\times$ 10H + (IP + displacement)
+
+\textbf{\textit{Example:}}
+\texttt{JMP 0AH}
+
+\textbf{\textit{Note:}}
+There are two types of relative jumps:
+\begin{itemize}[leftmargin=*]
+\item \textbf{Intrasegment Jump:} This modifies only the IP and CS remains unchanged.
+\item \textbf{Intersegment Jump:} This modifies both the IP and CS contents.
+\end{itemize}
+
+
+\section{Implied Addressing Mode}
+In this mode, the instruction does not explicitly specify the operand. The operand is implied by the instruction itself.
+
+\textbf{\textit{Declaration syntax:}}
+\lstinline|<Opcode>|
+
+\textbf{\textit{Example:}}
+\texttt{HLT} (Halt the processor) \quad \texttt{NOP} (No Operation) \quad \texttt{CLC} (Clear Carry Flag) \quad \texttt{CLS} (Clear Screen)
+
+
+\vspace{2em}
+\begin{center}
+   \textbf{EXERCISE}
+\end{center}
+\textbf{Question:} Find out the addressing modes of the operands present (both source and destination) in the following instructions and calculate the physical address of the memory operands only:
+
+\begin{multicols}{4}
+   \begin{enumerate}[leftmargin=*,label=\roman*.]
+      \item CMP AL, [BX]
+      \item SUB AX, DX
+      \item MOV AX, A[SI]
+      \item MOV AX, [DI]
+      \item CALL SUM
+      \item MOVSB
+      \item CMPSB
+      \item RET
+      \item HLT
+      \item JMP L
+      \item IN AX, DX
+      \item MOV AL, A[BX][SI]
+      \item XCHG AX, DX
+      \item INT 21h
+      \item NOP
+      \item PUSH AX
+   \end{enumerate}
+\end{multicols}
+
+where, SS=0123H, DS=0124H, ES=0987H, CS=0678H, IP=0956H, Sl= 0456H
+DI= 0378H, BX=0567H, A=09H, L=0056H, SUM=0089H, RET=0089H.
+
+\textbf{Solution:}\quad Physical Address = Segment $\times$ 10H + Offset
+
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=*,label=\roman*.,itemsep=0.75em] 
+      \item CMP AL, [BX]\\
+      \textbf{Addressing Mode:}
+
+      \begin{itemize}
+         \item \texttt{AL}: Register Addressing Mode
+         \item \texttt{[BX]}: Register Indirect Addressing Mode
+      \end{itemize}
+
+      \textbf{Physical Address:}
+      \begin{itemize}[parsep=0.25em]
+      \item Segment: DS = 0124H; \quad Offset: BX = 0567H
+      \item PA: 0124h $\times$ 10H + 0567h = 017A7h
+      \end{itemize}
+
+\item SUB AX, DX\\
+\textbf{Addressing Mode:}
+\begin{itemize}
+\item \texttt{AX}: Register Addressing Mode
+\item \texttt{DX}: Register Addressing Mode
+\end{itemize}
+
+\textbf{PA:} Not applicable (register-to-register operation).\\
+
+\item MOV AX, A[SI]\\
+\textbf{Addressing Mode:}
+\begin{itemize}
+\item \texttt{AX}: Register Addressing Mode
+\item \texttt{A[SI]}: Indexed Addressing Mode
+\end{itemize}
+
+\textbf{Physical Address:}
+\begin{itemize}[parsep=0.25em]
+\item Segment: DS = 0124h; \quad Offset: SI = 0456h
+\item PA: 0124h $\times$ 10H + (0456h + 09h) = 0169Fh
+\end{itemize}
+
+\item MOV AX, [DI]\\
+\textbf{Addressing Mode:}
+\begin{itemize}
+\item \texttt{AX}: Register Addressing Mode
+\item \texttt{[DI]}: Register Indirect Addressing Mode
+\end{itemize}
+
+\textbf{Physical Address:}
+\begin{itemize}[parsep=0.25em]
+\item Segment: DS = 0124h; \quad Offset: DI = 0378h
+\item PA: 0124h $\times$ 10H + 0378h = 015B8h
+\end{itemize}
+
+\item CALL SUM\\
+\textbf{Addressing Mode:} Relative Addressing Mode\\
+\textbf{Physical Address:}
+\begin{itemize}[parsep=0.25em]
+\item Segment: CS = 0678h; \\ Offset: IP = 0956h; SUM = 0089H
+\item PA: 0678h $\times$ 10H + (0956h + 0089h) = 0715Fh
+\end{itemize}
+
+\item MOVSB\\
+\textbf{Addressing Mode:} String Addressing Mode\\
+\textbf{Physical Address:}
+\begin{itemize}[parsep=0.25em]
+\item \begin{tabular}{lll}
+   Segment &: DS = 0124h & ES = 0987h \\[-0.5em]
+   Offset &: SI = 0456h & DI = 0378h
+\end{tabular}
+\item PA (Source): 0124h $\times$ 10H + 0456h = 01696h
+\item PA (Destination): 0987h $\times$ 10H + 0378h = 09BE8h
+\end{itemize}
+
+\item CMPSB: Same as MOVSB.
+
+\item RET\\
+\textbf{Addressing Mode:} Relative Addressing Mode\\
+\textbf{Physical Address:}
+\begin{itemize}[parsep=0.25em]
+\item Segment: CS = 0678h; \\ Offset: IP = 0956h; RET = 0089H
+\item PA: 0678h $\times$ 10H + (0956h + 0089h) = 0715Fh
+\end{itemize}
+
+\item HLT\\
+\textbf{Addressing Mode:} Implied Addressing Mode\\
+\textbf{Physical Address:} Not applicable (halt instruction).\\
+
+\item JMP L\\
+\textbf{Addressing Mode:} Relative Addressing Mode\\
+\textbf{Physical Address:}
+\begin{itemize}[parsep=0.25em]
+\item Segment: CS = 0678h; Offset: IP = 0956h; L = 0056h
+\item PA: 0678h $\times$ 10H + (0956h + 0056h) = 0712Ch
+\end{itemize}
+
+\item IN AX, DX \\
+\textbf{Addressing Mode:}
+\begin{itemize}
+\item \texttt{AX}: Register Addressing Mode
+\item \texttt{DX}: Indirect I/O Addressing Mode
+\end{itemize}
+
+\textbf{Physical Address:} Not applicable (I/O instruction).\\
+
+\item MOV AL, A[BX][SI] \\
+\textbf{Addressing Mode:} Based-Indexed Addressing Mode\\
+\textbf{Physical Address:}
+\begin{itemize}[parsep=0.25em]
+\item Segment: DS = 0124h; \\ Offset: BX = 0567h; \quad SI = 0456h
+\item PA: 0124h $\times$ 10H + (0567h + 0456h + 09h) = 01C0Ch
+\end{itemize}
+
+\columnbreak
+\item XCHG AX, DX\\
+\textbf{Addressing Mode:} Register Addressing Mode\\
+\textbf{PA:} Not applicable (register-to-register operation).\\
+
+\item \red{INT 21h}\\
+\textbf{Addressing Mode:} Relative Addressing Mode\\
+\textbf{Physical Address:}
+\begin{itemize}[parsep=0.25em]
+\item Segment: CS = 0678h; \\ Offset: IP = 0956h
+\item PA: 0678h $\times$ 10H + 0956h = 070D6h
+\end{itemize}
+
+\item NOP\\
+\textbf{Addressing Mode:} Implied Addressing Mode\\
+\textbf{Physical Address:} Not applicable (no operation).\\
+
+\item PUSH AX\\
+\textbf{Addressing Mode:} Register Addressing Mode\\
+\textbf{PA:} Not applicable (register-to-register operation).\\
+\end{enumerate}
+\end{multicols}

@@ -1,0 +1,142 @@
+\chapter{Shifting}
+
+The shift and rotate instructions shift the bits in the destination operand by one or more positions either to the left or right. For a shift instruction, the bits shifted out are lost; for a rotate instruction, bits shifted out from one end of the operand are put back into the other end. The instruction have two possible formats.
+
+For a single shift, the form is:
+\begin{center}
+   \lstinline|SHL/SHR destination, count|
+\end{center}
+For a shift or rotate of \texttt{N} positions, the form is
+\begin{center}
+      \lstinline|SHL/SHR destination, CL|\\
+      (where \lstinline|CL| contains the N)
+\end{center}
+
+\begin{itemize}[parsep=0pt, leftmargin=10pt]
+   \item Operands can be 8-bit or 16-bit registers or memory locations.
+   \item Used for binary and hexadecimal arithmetic operations like multiplication and division by powers of 2.
+\end{itemize} 
+
+\subsubsection{Effect on flags}
+\begin{tabular}{ll}
+   SF, PF, ZF & : reflect the result \\
+   AF &: undefined \\
+   CF & : last bit shifted out \\
+   OF & : 1 if result changes sign on last shift
+\end{tabular}
+
+\section{Left Shift Instructions}
+The SHL (shift left) instruction shifts the bits in the destination 1 to the left. The format for a single shift is
+\begin{center}
+   \lstinline|SHL destination, 1|
+\end{center}
+\begin{center}
+\begin{tikzpicture}[thick]
+   % Draw the byte cells
+   \foreach \i in {0, 1, 2, 3, 4, 5, 6, 7} {
+      \draw (\i, 0) rectangle ++(1,1);
+      \node[below=5pt] at (\i+0.5, 0) {\i};
+   }
+
+   % Draw the carry flag (CF)
+   \draw (-2, 0) rectangle ++(1, 1);
+   \node[below=5pt] at (-1.5, 0) {CF};
+
+   % Draw arrows inside the byte
+   \foreach \i in {7, 6, 5, 4, 3, 2, 1} {
+      \draw[-latex, thick] (\i+0.4,1) .. controls (\i+0.25,1.5) and (\i,1.5) .. (\i-0.4,1);
+}
+   % Arrow pointing to CF
+   \draw[latex-] (-0.8, 0.5) -- (-0.2, 0.5);
+   
+   % Arrow pointing out of the 0th bit
+   \draw[latex-] (8.2, 0.5) -- (8.8, 0.5) node[right] {0};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Multiplication by power of 2}
+The left shift operation is equivalent to multiplying the operand by powers of 2. For example:
+\begin{center}
+\begin{tabular}{cccl}
+   00000101b (5) & $\to$ Left shift by 1 $\to$ & 00001010b (10) &(5 $\times$ 2\textsuperscript{1} = 10)\\
+   00000101b (5) & $\to$ Left shift by 4 $\to$ & 01010000b (80) &(5 $\times$ 2\textsuperscript{4} = 80)\\
+\end{tabular}
+\end{center}
+
+\vspace{1em}
+\textbf{Write an assembly program to multiply the value of AX by 8 using shift instruction.}
+\begin{lstlisting}
+   MOV AX, 5    ; AX = 5
+   MOV CL, 3    ; CL = 3
+   SHL AX, CL   ; AX = AX * 2^3 = 5 * 8 = 40
+\end{lstlisting}
+
+\subsection{The SAL Instruction}
+The \textbf{SAL} (Shift Arithmetic Left) instruction is identical to the \textbf{SHL} instruction. It is used for signed binary number multiplication by powers of 2. The format for a single shift is:
+\lstinline|SAL destination, 1|
+
+\pagebreak
+\section{Right Shift Instructions}
+The SHR (shift right) instruction shifts the bits in the destination 1 to the right. The format for a single shift is
+
+\begin{center}
+   \lstinline|SHR destination, 1|
+\end{center}
+\begin{center}
+\begin{tikzpicture}[thick]
+   % Draw the byte cells
+   \foreach \i in {0, 1, 2, 3, 4, 5, 6, 7} {
+      \draw (\i, 0) rectangle ++(1,1);
+      \node[below=5pt] at (\i+0.5, 0) {\i};
+   }
+
+   % Draw the carry flag (CF)
+   \draw (9, 0) rectangle ++(1, 1);
+   \node[below=5pt] at (9.5, 0) {CF};
+
+   % Draw arrows inside the byte
+   \foreach \i in {7, 6, 5, 4, 3, 2, 1} {
+      \draw[-latex, thick] (\i-0.4,1) .. controls (\i-0.25,1.5) and (\i,1.5) .. (\i+0.4,1);
+}
+   % Arrow pointing to CF
+   \draw[-latex] (8.2, 0.5) -- (8.8, 0.5);
+   
+   % Arrow pointing out of the 0th bit
+   \draw[-latex] (-0.8, 0.5) node[left] {0} -- (-0.2, 0.5);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Division by power of 2}
+The right shift operation is equivalent to dividing the operand by powers of 2. This Is correct for even numbers. For example:
+\begin{center}
+\begin{tabular}{cccl}
+   00001010b (10) & $\to$ Right shift by 1 $\to$ & 00000101b (5) &(10 $\div$ 2\textsuperscript{1} = 5)\\
+   01010000b (80) & $\to$ Right shift by 4 $\to$ & 00000101b (5) &(80 $\div$ 2\textsuperscript{4} = 5)\\
+\end{tabular}
+\end{center}
+
+For odd numbers, a right shift halves It and rounds down to the nearest integer. For example:
+\begin{center}
+\begin{tabular}{cccl}
+   00001011b (11) & $\to$ Right shift by 1 $\to$ & 00000101b (5) &(11 $\div$ 2\textsuperscript{1} = 5.5 $\to$ 5)\\
+   01010001b (81) & $\to$ Right shift by 4 $\to$ & 00000101b (5) &(81 $\div$ 2\textsuperscript{4} = 5.0625 $\to$ 5)\\
+\end{tabular}
+\end{center}
+
+\subsection{The SAR Instruction}
+In doing division by right shifts, we need to make a distinction between signed and unsigned numbers. If an unsigned interpretation is being given, \textbf{SHR} should be used. For a signed interpretation, \textbf{SAR} must be used, because it preserves the \textbf{sign}.
+
+\vspace{1em}
+\textbf{Write an assembly program to divide the value of AX by 4 using shift instruction.}
+\begin{lstlisting}
+   MOV AX, 20   ; AX = 20
+   MOV CL, 2    ; CL = 2
+   SHR AX, CL   ; AX = AX / 2^2 = 20 / 4 = 5
+\end{lstlisting}
+
+\vspace{1em}
+\textbf{Write an assembly program to divide the value of AX by 2 using shift instruction. Assume AX contains -15.}
+\begin{lstlisting}
+   MOV AX, -15  ; AX = -15
+   SAR AX, 1    ; AX = AX / 2 = -15 / 2 = -7.5 = -8
+\end{lstlisting}

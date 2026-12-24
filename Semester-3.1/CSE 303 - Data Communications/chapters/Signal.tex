@@ -1,0 +1,71 @@
+\chapter{Signal}
+
+\section{Modulation}
+The process by which data/information is converted into electrical/digital signals for transferring that signal over a medium is called modulation. It increases strength for maximum reach of the signals.
+
+The most commonly altered characteristics of modulation include amplitude, frequency, and phase:
+\begin{itemize}
+   \item \textbf{Carrier signal:} The signals which contain no information but have a certain phase, frequency, and amplitude are called carrier signals.
+   \item \textbf{Modulated signals:} The signals which are the combination of the carrier signals and modulation signals are modulated signals. The modulated signal is obtained after the modulation of the signals.
+\end{itemize}
+
+\subsection{Types of Modulation}
+\subsubsection{Amplitude modulation (AM)}
+In amplitude modulation, the amplitude of the carrier wave is varied to reflect the message signal. The frequency and phase of the carrier wave remain constant. AM is most suitable for applications where long-range communication is essential, and the signal can tolerate noise, such as in rural radio broadcasting.
+
+\subsubsection{Frequency modulation (FM)}
+In frequency modulation, the frequency of the carrier wave is varied to reflect the message signal. The amplitude and phase of the carrier wave remain constant. FM is preferred for applications requiring high sound quality and clarity, such as music broadcasting or communication systems that need reliable performance in the presence of noise.
+
+\subsubsection{Phase modulation (PM)}
+In phase modulation, the phase of the carrier wave is varied to reflect the message signal. The amplitude and frequency of the carrier wave remain constant. PM is best suited for digital communication systems where bandwidth efficiency and data integrity are critical, such as in satellite communications or modern wireless networks.
+
+\begin{figure}[th]
+   \centering
+   \begin{subfigure}{0.33\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figures/AM.png}
+      \caption{Amplitude Modulation}
+   \end{subfigure}
+   \begin{subfigure}{0.33\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figures/FM.png}
+      \caption{Frequency Modulation}
+   \end{subfigure}
+   \begin{subfigure}{0.33\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figures/PM.png}
+      \caption{Phase Modulation}
+   \end{subfigure}
+   \caption{Different Types of Modulation}
+\end{figure}
+
+
+
+\section{Factors Affecting Bandwidth Performance}
+
+\subsection{Latency}
+Latency refers to the time it takes for data packets to travel from a source to a destination.
+High latency can cause delays in data transmission, affecting the other two metrics. If a
+network experiences high latency, packets may be delayed, causing irregular arrival
+intervals and increasing jitter.
+
+\subsection{Packet Loss}
+Packet loss occurs when data packets fail to reach their intended destination. High packet
+loss can lead to higher latency, as the sender must retransmit the lost packets, causing
+additional delays in data transmission. Similarly, a high rate of packet loss can worsen
+jitter, as missing packets result in an uneven flow of data.
+
+\subsection{Jitter}
+Jitter refers to the inconsistency of data packet arrival intervals or the variation in latency
+over time. High jitter can cause packets to be received out of order or discarded, leading
+to packet loss. In some cases, network devices might attempt to compensate for jitter by
+buffering data, which can further increase latency.
+
+\subsection{Sampling}
+The first step in PCM is sampling. Sampling is a process of measuring the amplitude of a continuous- time signal at discrete instants, converting the continuous signal into a discrete signal. There are three sampling methods:
+
+\textbf{Ideal Sampling:} In ideal Sampling also known as Instantaneous sampling pulses from the analog signal are sampled. This is an ideal sampling method and cannot be easily implemented.
+
+\textbf{Natural Sampling:} Natural Sampling is a practical method of sampling in which pulse have finite width equal to T. The result is a sequence of samples that retain the shape of the analog signal.
+
+\textbf{Nyquist Theorem:} One important consideration is the sampling rate or frequency. According to the Nyquist theorem, the sampling rate must be at least 2 times the highest frequency contained in the signal. It is also known as the minimum sampling rate and given by: $F_s =2*fh$

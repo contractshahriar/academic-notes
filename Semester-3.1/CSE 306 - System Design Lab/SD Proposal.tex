@@ -1,0 +1,1193 @@
+\documentclass[a4paper,11pt]{report}
+\usepackage[nomarginpar, margin=1.27cm]{geometry}
+\usepackage{tocloft}
+\input{/Users/shahriararfin/Workspace/LaTex/#Packages/Preamble.tex}
+\usepackage{fix-cm}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows}
+\usetikzlibrary{mindmap}
+
+% #ANCHOR Settings
+\renewcommand{\normalsize}{\fontsize{10pt}{15pt}\selectfont}
+\newcommand{\normalsizex}{\fontsize{11pt}{16pt}\selectfont}
+\captionsetup{font=footnotesize}
+% Disable hyphenation
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+% Define custom colors
+\definecolor{UAPPurple}{HTML}{800080}
+\definecolor{UAPBlue}{HTML}{003366}
+% Section Formatting
+\titleformat{\section}[block]{\bfseries\Large}{}{0em}{}
+\titleformat{\subsection}[block]{\bfseries\large}{}{0em}{}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0em}{}
+\renewcommand{\cftsecfont}{}
+\renewcommand{\cftsecpagefont}{}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{2}
+
+
+
+\begin{document}
+% Title Page
+\begin{titlepage}
+\normalsizex
+\begin{center}
+   \includegraphics[width=0.25\textwidth]{figures/uap_logo.png} \\[1cm]
+
+   \textbf{\LARGE \textcolor{UAPPurple}{UNIVERSITY OF ASIA PACIFIC}} \\[0.5cm]
+   \textbf{\Large \textcolor{UAPBlue}{DEPARTMENT OF COMPUTER SCIENCE \& ENGINEERING}}
+
+
+   \vspace{1cm}
+   {\textbf{Course Title:} System Analysis and Design Lab
+   \hspace{0.5cm}
+   \textbf{Course Code:} CSE-306}
+
+   \vspace{2cm}
+   \textbf{\Huge SHOBAI} \\[1em]
+   \textbf{\Large Empowering Small \& Medium Businesses} \\[0.5cm]
+   
+   \vspace{2cm}
+   \textbf{\large Submitted by:}\\[1em]
+   \begin{tabular}{ll}
+      22101036 &: Mohotasir Al Mamun \\
+      22101040 &: Shahriar Arefin \\
+      22101043 &: Umme Kulsum Surovi \\
+   \end{tabular}
+
+   \vspace{1cm}
+   \textbf{\large Submitted to:}\\[1em]
+   \textbf{Suri Dipannita Sayeed} \\
+   Lecturer, \\
+   Department of Computer Science \& Engineering, \\
+   University of Asia Pacific \\[2cm]
+
+   \vfill
+   \textbf{\large Submitted on:} 11 December 2024
+\end{center}
+\end{titlepage}
+
+
+% Table of Contents
+\newpage
+\tableofcontents
+
+% Content Page
+\newpage
+\sloppy
+
+\phantomsection
+\addcontentsline{toc}{section}{Executive Summary}
+\section*{Executive Summary}
+SHOBAI is a proposed online marketplace integrated with social media features for small and medium-sized businesses (SMBs) in Bangladesh. It aims to enhance visibility, streamline customer interactions, and provide a personalized shopping experience.
+
+% Introduction
+\phantomsection
+\addcontentsline{toc}{section}{Introduction}
+\section*{Introduction}
+
+\subsection*{Background}
+Small businesses in Bangladesh face significant challenges, including limited access to digital tools, high marketing costs, and fragmented e-commerce solutions. These obstacles hinder their ability to expand and compete in an increasingly digital economy. SHOBAI seeks to address these issues by offering a comprehensive and accessible platform that combines e-commerce functionality with social media engagement.
+
+
+\subsection*{Purpose}
+The purpose of SHOBAI is to:
+\begin{itemize}[parsep=0.25em,itemsep=0em]
+   \item Empower SMBs to establish and grow their online presence.
+   \item Foster consumer trust through a transparent and interactive platform.
+   \item Promote entrepreneurship by offering affordable and scalable digital solutions.
+\end{itemize}
+
+% Problem Statement
+\phantomsection
+\addcontentsline{toc}{section}{Problem Statement}
+\section*{Problem Statement}
+Small and medium-sized businesses in Bangladesh encounter several barriers that limit their growth, including:
+\begin{itemize}[leftmargin=*,parsep=0.5em,itemsep=0.5em]
+   \item \textbf{Limited Digital Presence:} Many SMBs lack the tools to establish an online presence.
+   \item \textbf{High Marketing Costs:} Traditional and digital marketing strategies are often cost-prohibitive for small businesses.
+   \item \textbf{Platform Fragmentation:} Businesses must navigate multiple platforms for e-commerce and customer engagement, leading to inefficiencies.
+   \item \textbf{Lack of Consumer Trust:} Unregulated platforms and inconsistent customer experiences erode trust.
+\end{itemize}
+
+% Objectives
+\phantomsection
+\addcontentsline{toc}{section}{Objectives}
+\section*{Objectives}
+SHOBAI aims to achieve the following key objectives:
+\begin{itemize}[parsep=0.25em,itemsep=0em]
+   \item \textbf{Develop an Interactive Marketplace:} Create a user-friendly platform that seamlessly integrates e-commerce with social features.
+   \item \textbf{Enable Secure Transactions:} Incorporate trusted payment gateways like bKash and Nagad for reliable in-app payments.
+   \item \textbf{Promote Affordable Digital Marketing:} Provide SMBs with accessible tools and strategies to effectively market their products online.
+   \item \textbf{Enhance Consumer Trust:} Foster transparency and engagement to improve buyer confidence.
+\end{itemize}
+
+
+\pagebreak
+% Information Gathering
+\phantomsection
+\addcontentsline{toc}{section}{Information Gathering}
+\section*{Information Gathering}
+The information gathering phase is critical to understanding user needs, business requirements, and system expectations. For the SHOBAI project, various methods were employed to ensure a comprehensive understanding of the platform's target audience and functionality.
+
+\subsection*{Methods Used}
+\begin{enumerate}[leftmargin=*,parsep=0.25em,itemsep=1em]
+   \item \textbf{Stakeholder Interviews:}
+   \begin{itemize}[leftmargin=*]
+      \item Conducted interviews with 15 small and medium-sized business owners to understand their challenges and expectations.
+      \item \textbf{Key Questions:}
+      \begin{itemize}
+         \item What challenges do you face when managing your business online?
+         \item What specific features would you expect in an online marketplace?
+         \item How do you currently engage with customers?
+      \end{itemize}
+   \end{itemize}
+   \item \textbf{Surveys and Questionnaires:}
+   \begin{itemize}[leftmargin=*]
+      \item Distributed surveys to 30 potential users, including both sellers and buyers.
+      \item \textbf{Key Insights:}
+      \begin{itemize}
+         \item Most users prefer mobile-first platforms.
+         \item Secure payment integration was a top priority for both groups.
+      \end{itemize}
+   \end{itemize}
+   \item \textbf{User Observation and Shadowing:}
+   \begin{itemize}[leftmargin=*]
+      \item Observed 10 entrepreneurs in their day-to-day business activities to identify pain points in workflow and customer management.
+      \item \textbf{Key Findings:}
+      \begin{itemize}
+         \item Manual inventory updates were time-consuming.
+         \item Responding to individual customer inquiries took up significant time.
+      \end{itemize}
+   \end{itemize}
+   \item \textbf{Prototypes and Feedback:}
+   \begin{itemize}[leftmargin=*]
+      \item Developed initial prototypes of the platform, including wireframes and user flows.
+      \item Tested the prototypes with a focus group to refine UI/UX and improve functionality.
+   \end{itemize}
+\end{enumerate}
+
+
+% Requirement Analysis
+\phantomsection
+\addcontentsline{toc}{section}{Requirement Analysis}
+\section*{Requirement Analysis}
+Requirement analysis defines the functionalities and features needed for the SHOBAI platform to address user needs and ensure seamless operations. Based on the insights from the information gathering phase, both functional and non-functional requirements were identified.
+
+\subsection*{Functional Requirements}
+These are the essential features that the system must provide to fulfill the users expectations.
+
+\begin{enumerate}[leftmargin=*]
+   \item \textbf{User Management:}
+   \begin{itemize}
+      \item Allow users to register, log in, and manage their profiles.
+      \item Role-based access control for customers, merchants, and admins.
+   \end{itemize}
+   \item \textbf{Store Management:}
+   \begin{itemize}
+      \item Merchants can create and manage their stores, including store profiles and inventory.
+      \item Allow merchants to upload, edit, and delete products with images and descriptions.
+   \end{itemize}
+   \pagebreak
+   \item \textbf{Search and Discovery:}
+   \begin{itemize}
+      \item Enable buyers to search for products and stores using filters (e.g., category, price range, availability).
+      \item Personalized recommendations based on user preferences and browsing history.
+   \end{itemize}
+   \item \textbf{Order and Checkout:}
+   \begin{itemize}
+      \item Shopping cart functionality to add and review products before purchase.
+      \item A secure checkout process that includes payment integration with local gateways like bKash and Nagad.
+   \end{itemize}
+   \item \textbf{Social Features:}
+   \begin{itemize}
+      \item Stores can create posts to showcase products and promotions.
+      \item Buyers can like, comment, and follow stores to stay updated.
+   \end{itemize}
+   \item \textbf{Admin Features:}
+   \begin{itemize}
+      \item Tools for verifying merchants, managing users, moderating content, and monitoring platform activity.
+      \item Analytics dashboard for tracking platform performance.
+   \end{itemize}
+\end{enumerate}
+
+
+\subsection*{Non-functional Requirements}
+These requirements define the overall system quality and performance.
+
+\begin{enumerate}[leftmargin=*]
+   \item \textbf{Scalability:}
+   \begin{itemize}
+      \item The platform must handle a growing user base and increasing transaction volumes.
+   \end{itemize}
+   \item \textbf{Performance:}
+   \begin{itemize}
+      \item Fast page loads and response times, even during peak usage periods.
+   \end{itemize}
+   \item \textbf{Security:}
+   \begin{itemize}
+      \item Data encryption for sensitive user information.
+      \item Implementation of two-factor authentication for enhanced security.
+   \end{itemize}
+   \item \textbf{Localization:}
+   \begin{itemize}
+      \item Support for Bangla and English to cater to a diverse user base.
+   \end{itemize}
+   \item \textbf{Mobile-First Design:}
+   \begin{itemize}
+      \item Fully responsive platform optimized for smartphones and tablets.
+   \end{itemize}
+   \item \textbf{Compliance:}
+   \begin{itemize}
+      \item Adherence to data protection laws, including local regulations for Bangladesh.
+   \end{itemize}
+\end{enumerate}
+
+
+\vspace{2em}
+\subsection*{Prioritization of Requirements}
+
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Category} & \textbf{Requirement} & \textbf{Priority} \\
+\hline
+Core Features & User Management & High \\
+\hline
+Core Features & Store and Product Management & High \\
+\hline
+Core Features & Order and Checkout Process & High \\
+\hline
+Enhancements & Social Features & Medium \\
+\hline
+Enhancements & Personalized Recommendations & Medium \\
+\hline
+Administrative & Admin Dashboard & High \\
+\hline
+Administrative & Moderation and Verification Tools & High \\
+\hline
+Quality & Scalability & High \\
+\hline
+Quality & Mobile Optimization & High \\
+\hline
+Quality & Localization & Medium \\
+\hline
+\end{tabular}
+
+
+\pagebreak
+% System Design
+\phantomsection
+\addcontentsline{toc}{section}{Class Diagram}
+\section*{Class Diagram}
+
+We have divided the system into \textbf{six dedicated apps} (Stores, Users, Products, Orders, Checkout, Social), each focusing on a specific area of functionality. This modular design ensures scalability, maintainability, clarity, and designed to address the diverse needs of small and medium-sized businesses and their customers.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/Class Diagram.png}
+    \caption{Class Diagram for SHOBAI System}
+    \label{fig:class-diagram}
+\end{figure}
+
+This Class Diagram represents the structure of the system in terms of classes, their attributes, relationships, and interactions. Here's a breakdown of each section in the diagram:
+
+
+\subsection*{Stores App}
+
+\begin{itemize}[leftmargin=*,parsep=0.5em,itemsep=1em]
+\item \textbf{Store}: Represents a seller's store.
+\begin{itemize}[parsep=0.25em]
+      \item \textbf{Attributes:} \texttt{{user (FK), name, description, total\_followers, status.}}
+      \item \textbf{Relationships:} Represents a seller's store.
+\end{itemize}
+
+\item \textbf{StoreFollow}: Tracks which users follow which stores.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{user (FK), store (FK), followed\_at\_datetime.}}
+      \item \textbf{Relationships:} Represents which users follow which stores.
+\end{itemize}
+
+\item \textbf{Collection}: A group of products categorized by the store.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{store (FK), name, description, is\_visible.}}
+      \item \textbf{Relationships:} Represents a group of products categorized by the store.
+\end{itemize}
+\end{itemize}
+
+\subsection*{Users App}
+
+\begin{itemize}[leftmargin=*,parsep=0.5em,itemsep=1em]
+\item \textbf{User}: Represents the users of the system.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{name, email, password, image, role, status.}}
+      \item \textbf{Relationships:} Represents the users of the system.
+\end{itemize}
+
+\item \textbf{Address}: Represents a user's shipping or billing address.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{label, address, area, zone, contact.}}
+      \item \textbf{Relationships:} Represents a user's shipping or billing address.
+\end{itemize}
+
+\item \textbf{MerchantApplication}: Represents a seller's application to join the platform.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{nid, professional\_photo, business\_email, contact, status.}}
+      \item \textbf{Relationships:} Represents a seller's application to join the platform.
+\end{itemize}
+\end{itemize}
+
+
+\subsection*{Products App}
+
+\begin{itemize}[leftmargin=*,parsep=0.5em,itemsep=1em]
+\item \textbf{Product}: Represents an item listed for sale.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{collection (FK), name, category, SKU, description, price, stock.}}
+      \item \textbf{Relationships:} Represents an item listed for sale.
+\end{itemize}
+
+\item \textbf{ProductImage}: Stores images related to a product.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{product (FK), image.}}
+      \item \textbf{Relationships:} Represents images for products.
+\end{itemize}
+
+\item \textbf{Review}: Represents customer reviews for products.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{user (FK), product (FK), rating, comment.}}
+      \item \textbf{Relationships:} Represents customer reviews for products.
+\end{itemize}
+\end{itemize}
+
+\subsection*{Orders App}
+
+\begin{itemize}[leftmargin=*,parsep=0.5em,itemsep=1em]
+\item \textbf{Order}: Represents a purchase made by a user.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{user (FK), order\_date, total\_amount, is\_paid, order\_status.}}
+      \item \textbf{Relationships:} Represents a purchase made by a user.
+\end{itemize}
+
+\item \textbf{OrderItem}: Represents individual items within an order.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{order (FK), product (FK), quantity, price.}}
+      \item \textbf{Relationships:} Represents individual items within an order.
+\end{itemize}
+
+\item \textbf{Shipment}: Represents the shipment details for an order.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{order (FK), shipping\_address, shipping\_charge, shipment\_date.}}
+      \item \textbf{Relationships:} Represents the shipment details for an order.
+\end{itemize}
+\end{itemize}
+
+\pagebreak
+\subsection*{Checkout App}
+
+\begin{itemize}[leftmargin=*,parsep=0.5em,itemsep=1em]
+\item \textbf{CartItem}: Represents items in a user's shopping cart.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{product (FK), user (FK), quantity.}}
+      \item \textbf{Relationships:} Represents items in a user's shopping cart.
+\end{itemize}
+
+\item \textbf{Payment}: Represents payment details for a transaction.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{user (FK), amount, payment\_method, transaction\_id.}}
+      \item \textbf{Relationships:} Represents payment details for a transaction.
+\end{itemize}
+
+\item \textbf{Coupon}: Represents discount codes.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{code, description, discount\_type, discount\_value, start\_date, end\_date.}}
+      \item \textbf{Relationships:} Represents discount codes.
+\end{itemize}
+\end{itemize}
+
+
+\subsection*{Social App}
+
+\begin{itemize}[leftmargin=*,parsep=0.5em,itemsep=1em]
+\item \textbf{Post}: Represents social posts made by a store (e.g., promotions, product highlights).
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{store (FK), total\_likes, created\_at.}}
+      \item \textbf{Relationships:} Represents social posts made by a store.
+\end{itemize}
+
+\item \textbf{PostImage}: Represents images attached to posts.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{post (FK), image.}}
+      \item \textbf{Relationships:} Represents images attached to posts.
+\end{itemize}
+
+\item \textbf{PostLike}: Tracks likes on posts.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{post (FK), user (FK).}}
+      \item \textbf{Relationships:} Tracks likes on posts.
+\end{itemize}
+
+\item \textbf{WishlistItem}: Represents products saved by users for future purchases.
+\begin{itemize}
+      \item \textbf{Attributes:} \texttt{{user (FK), product (FK).}}
+      \item \textbf{Relationships:} Represents products saved by users for future purchases.
+\end{itemize}
+\end{itemize}
+
+
+\vspace{2em}
+\subsection*{Key Relationships}
+\begin{itemize}
+   \item \textbf{Store and Users:} Users can follow stores to stay updated on their latest products and promotions, creating a closer connection between buyers and sellers.
+
+   \item \textbf{Products and Orders:} Products are directly linked to the ordering system, allowing customers to purchase and review items, helping to build credibility and trust.
+
+   \item \textbf{Checkout Process:} The system ensures an easy transition from adding items to the cart, placing orders, and completing secure payments. Shipments are then efficiently managed to deliver a hassle-free experience.
+
+   \item \textbf{Social Features:} Posts, likes, and reviews allow users to engage with stores and products, helping sellers build stronger relationships with customers while promoting a sense of connection and trust.
+\end{itemize}
+
+This approach ensures that each component of the system complements the others, resulting in a cohesive and user-friendly platform.
+
+
+% Entity Relationship Diagram
+\pagebreak
+\phantomsection
+\addcontentsline{toc}{section}{Entity Relationship Diagram}
+\section*{Entity Relationship Diagram}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/ER Diagram.png}
+    \caption{Entity Relationship Diagram for SHOBAI System}
+    \label{fig:er-diagram}
+\end{figure}
+
+
+\subsection*{Entities}
+\begin{itemize}[label={},leftmargin=0em]
+   \item \textbf{User}: Represents an individual using the system, which can include customers or merchants. Users have attributes like name, email, password, and role to define their function in the system.
+   \item \textbf{Merchant}: A specialized user who owns a store and sells products. Merchants have additional attributes such as NID, business\_email, and contact.
+   \item \textbf{Store}: Represents a merchant's shop that contains multiple products. A store has attributes like name and owner\_id to link it to the merchant.
+   \item \textbf{Product}: Items available for purchase in a store. Each product has attributes like name, category, price, and stock.
+   \item \textbf{Post}: Represents updates or promotions created by stores. Posts have attributes like description and created\_at.
+   \item \textbf{CartItem}: Tracks products added to a user's cart before placing an order. Each CartItem records the quantity of the product.
+   \item \textbf{Order}: Represents purchases made by users. An order contains attributes such as order\_date, total\_amount, status, and shipping details.
+   \item \textbf{OrderItem}: Breaks down the order into individual products purchased, tracking their quantity and associated order.
+   \item \textbf{Payment}: Represents transactions made by users for their orders. Each payment is associated with one user and a specific transaction, ensuring accuracy and traceability of financial records.
+\end{itemize}
+
+\pagebreak
+\subsection*{Relationships}
+\begin{itemize}[label={},leftmargin=0em, parsep=0.5em, itemsep=1em]
+   \item \textbf{User-\red{becomes}-Merchant (1 to 1):}
+   \begin{itemize}[label=\textbullet]
+      \item A user can submit an application to become a merchant with verified credentials.
+      \item Once approved, the user gains the ability to own and manage a single store.
+   \end{itemize}
+   \item \textbf{Merchant-\red{creates}-Store (1 to 1):}
+   \begin{itemize}[label=\textbullet]
+      \item Each merchant is linked to one store they own and operate.
+      \item A store cannot exist without being associated with a merchant.
+   \end{itemize}
+   \item \textbf{Store-\red{contains}-Product (1 to Many):}
+   \begin{itemize}[label=\textbullet]
+      \item A store can list multiple products for sale, allowing merchants to manage a diverse inventory.
+      \item Each product belongs to a single store for easy organization and accountability.
+   \end{itemize}
+   \item \textbf{Store-\red{creates}-Post (1 to Many):}
+   \begin{itemize}[label=\textbullet]
+      \item A store can create several posts to market its products and engage with customers.
+      \item Each post is specific to the store that created it.
+   \end{itemize}
+   \item \textbf{User-\red{adds}-CartItem (1 to Many):}
+   \begin{itemize}[label=\textbullet]
+      \item A user can add multiple items to their shopping cart, preparing for a potential purchase.
+      \item Each cart item is linked to a specific user and product.
+   \end{itemize}
+   \item \textbf{User-\red{places}-Order (1 to Many):}
+   \begin{itemize}[label=\textbullet]
+      \item A user can place multiple orders over time, reflecting their purchase history.
+      \item Each order is associated with one user for proper tracking and delivery.
+   \end{itemize}
+   \item \textbf{Order-\red{contains}-OrderItem (1 to Many):}
+   \begin{itemize}[label=\textbullet]
+      \item An order can include various products, with each order item tracking details like quantity and price.
+      \item Each order item belongs to a specific order, ensuring clarity in billing and inventory management.
+   \end{itemize}
+   \item \textbf{User-\red{makes}-Payment (1 to Many):}
+   \begin{itemize}[label=\textbullet]
+      \item A user can make multiple payments over time, tracking their transaction history.
+      \item Each payment is associated with one user and a specific transaction, ensuring accuracy and traceability of financial records.
+   \end{itemize}
+\end{itemize}
+
+% Use Case Diagram
+\pagebreak
+\phantomsection
+\addcontentsline{toc}{section}{Use Case Diagram}
+\section*{Use Case Diagram}
+The use case diagram illustrates the various use cases for the SHOBAI system and their interactions with users. It highlights the system's core functionalities, distinguishing roles and dependencies across user types (e.g., customers, merchants, and admins).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/Use Case Diagram.png}
+    \caption{Use Case Diagram for SHOBAI System}
+    \label{fig:use-case-diagram}
+\end{figure}
+
+\subsection*{Actors}
+\begin{itemize}[leftmargin=*,parsep=0em,itemsep=0.5em]
+   \item \textbf{Customer:} Regular users who browse, purchase, and interact with products and stores.
+   \item \textbf{Merchant:} Users who own and manage stores, handle orders, and maintain inventory.
+   \item \textbf{Admin:} Responsible for system moderation, user management, and overseeing platform operations.
+\end{itemize}
+
+\subsection*{Use Cases for Customers}
+\begin{itemize}[leftmargin=*,parsep=0em,itemsep=0.5em]
+   \item \textbf{Login/Register (included):} Allows users to log in or register for the platform.
+   \item \textbf{View Post:} Customers can view store posts and promotions.
+   \item \textbf{Search:} Enables users to search for products, stores, or categories.
+   \item \textbf{View Store:} Provides access to store pages with detailed information.
+   \item \textbf{View Product:} Displays product details, images, and pricing.
+   \item \textbf{Add to Cart (included):} Users can add products to their shopping cart.
+   \item \textbf{Checkout (included):} Facilitates order summary, payment, and address selection.
+	•	Facilitates order summary, payment, and address selection.
+   \item \textbf{Payment (included):} Allows customers to securely make payments.
+   \item \textbf{Place Order (includes Checkout \& Payment):} Completes the order placement process.
+   \item \textbf{Track Order (extends Place Order):} Enables users to monitor the status of their placed orders.
+\end{itemize}
+
+\subsection*{Use Cases for Merchants}
+\begin{itemize}[leftmargin=*,parsep=0em,itemsep=0.5em]
+   \item \textbf{Become Merchant (included):} Users can apply to become a merchant and manage a store.
+   \item \textbf{Manage Store (included):} Allows merchants to update store details and view performance.
+   \item \textbf{Manage Inventory (included):} Enables inventory updates like adding, editing, or removing products.
+   \item \textbf{Fulfill Order (included):} Merchants can process and dispatch customer orders.
+\end{itemize}
+
+\subsection*{Use Cases for Admins}
+\begin{itemize}[leftmargin=*,parsep=0em,itemsep=0.5em]
+   \item \textbf{Verify Merchant (included):} Admins can review and approve merchant applications.
+   \item \textbf{Manage Payments (included):} Oversee transactions, refunds, and payment issues.
+   \item \textbf{Manage Users (included):} Admins can add, remove, or monitor user activities.
+   \item \textbf{Manage Stores (included):} Review and moderate store activities or content.
+   \item \textbf{Manage Products (included):} Oversee product listings for compliance and quality.
+   \item \textbf{View Analytics (included):} Access platform-wide analytics on sales, user activity, and performance.
+\end{itemize}
+
+\subsection*{Relationships in the Diagram}
+\begin{itemize}[leftmargin=*,parsep=0em,itemsep=0.5em]
+   \item \textbf{Includes:} Represents mandatory steps within a use case, such as "Add to Cart" being part of "Checkout."
+   \item \textbf{Extends:} Shows optional steps that extend a core use case, like "Track Order" extending "Place Order."
+\end{itemize}
+
+
+% Flowchart
+\pagebreak
+\phantomsection
+\addcontentsline{toc}{section}{User Flow Diagram}
+\section*{User Flow Diagram}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=2cm,
+    box/.style={rectangle, draw, text centered, minimum width=2.5cm, minimum height=1cm},
+    arrow/.style={->, >=stealth, thick},
+]
+
+% Main SHOBAI and user types
+\node[box, fill=blue!20] at (6,0) (shobai) {SHOBAI};
+\node[box, below left=2cm and 2cm of shobai] (customer) {Customer};
+\node[box, below=2cm of shobai] (merchant) {Merchant};
+\node[box, below right=2cm and 2cm of shobai] (admin) {Admin};
+
+% Customer flow
+\node[box, below=1cm of customer] (register) {Register/Login};
+\node[box, below=1cm of register] (profile) {Profile};
+\node[box, below=1cm of profile] (browse) {Browse Products};
+\node[box, below=1cm of browse] (cart) {Shopping Cart};
+\node[box, below=1cm of cart] (checkout) {Checkout};
+\node[box, below=1cm of checkout] (history) {Order History};
+
+% Merchant flow
+\node[box, below=1cm of merchant] (mlogin) {Register/Login};
+\node[box, below=1cm of mlogin] (store) {Create Store};
+\node[box, below=1cm of store] (inventory) {Manage Inventory};
+\node[box, below=1cm of inventory] (orders) {Handle Orders};
+\node[box, below=1cm of orders] (posts) {Create Posts};
+\node[box, below=1cm of posts] (analytics) {View Analytics};
+
+% Admin flow
+\node[box, below=1cm of admin] (alogin) {Login};
+\node[box, below=1cm of alogin] (users) {Manage Users};
+\node[box, below=1cm of users] (verify) {Verify Merchants};
+\node[box, below=1cm of verify] (moderate) {Moderate Posts};
+\node[box, below=1cm of moderate] (reports) {Generate Reports};
+
+% Draw arrows
+\draw[arrow] (shobai) -- (customer);
+\draw[arrow] (shobai) -- (merchant);
+\draw[arrow] (shobai) -- (admin);
+
+% Customer flow arrows
+\draw[arrow] (customer) -- (register);
+\draw[arrow] (register) -- (profile);
+\draw[arrow] (profile) -- (browse);
+\draw[arrow] (browse) -- (cart);
+\draw[arrow] (cart) -- (checkout);
+\draw[arrow] (checkout) -- (history);
+
+% Merchant flow arrows
+\draw[arrow] (merchant) -- (mlogin);
+\draw[arrow] (mlogin) -- (store);
+\draw[arrow] (store) -- (inventory);
+\draw[arrow] (inventory) -- (orders);
+\draw[arrow] (orders) -- (posts);
+\draw[arrow] (posts) -- (analytics);
+
+% Admin flow arrows
+\draw[arrow] (admin) -- (alogin);
+\draw[arrow] (alogin) -- (users);
+\draw[arrow] (users) -- (verify);
+\draw[arrow] (verify) -- (moderate);
+\draw[arrow] (moderate) -- (reports);
+
+\end{tikzpicture}
+\caption{SHOBAI Platform User Flow Diagram}
+\label{fig:flowchart}
+\end{figure}
+
+The flowchart illustrates the system workflow and user interactions within the SHOBAI platform, showcasing five main modules:
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, parsep=0.5em]
+    \item \textbf{Authentication \& User Management:} Handles user registration, login, profile management, and administrative functions.
+    \item \textbf{Store Management:} Enables merchants to create and manage their stores, including inventory and order processing.
+    \item \textbf{Product Management:} Facilitates product listing, updates, and management functionalities.
+    \item \textbf{Cart \& Checkout:} Manages the shopping experience from cart management to order completion.
+    \item \textbf{Social Features:} Incorporates social media elements like posts, likes, wishlists, and store following capabilities.
+\end{enumerate}
+
+Each module is designed to work seamlessly with others while maintaining clear boundaries for better maintainability and scalability.
+
+
+
+% Data Flow Diagram
+\pagebreak
+\phantomsection
+\addcontentsline{toc}{section}{Data Flow Diagram}
+\section*{Data Flow Diagram}
+Below is a structured explanation of the Data Flow Diagram (DFD) for the SHOBAI platform, outlining the flow of data between users, processes, and the database.
+
+
+\subsection*{Level-0 Data Flow Diagram}
+The Level-0 Data Flow Diagram (DFD) provides an overview of the SHOBAI platform's main processes and interactions with its key external entities: Customer, Merchant, and Admin. 
+
+\begin{figure}[H]
+   \centering
+   \includegraphics[width=\textwidth]{figures/DFD Level-0.png}
+   \caption{Level-0 Data Flow Diagram for SHOBAI System}
+   \label{fig:data-flow-diagram-level-0}
+\end{figure}
+
+This illustrates its core functionalities and interactions with three main entities.
+
+\begin{itemize}[leftmargin=*]
+   \item \textbf{Customer:} Engages with the platform for actions like logging in, searching products, adding to cart, checking out, and tracking orders.
+   \item \textbf{Merchant:} Manages stores, products, posts, and delivery details, while receiving order notifications from the platform.
+   \item \textbf{Admin:} Oversees merchant verification, post moderation, and order management while accessing reports and analytics.
+\end{itemize}
+
+At the center, the SHOBAI Platform serves as the hub, processing data flows between these entities and ensuring smooth operations.
+
+\pagebreak
+\subsection*{Level-2 Data Flow Diagram}
+The provided Data Flow Diagram (DFD) illustrates the flow of data within the system, highlighting the interactions between external entities, processes, and data stores.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/DFD.png}
+    \caption{Level-2 Data Flow Diagram for SHOBAI System}
+    \label{fig:data-flow-diagram}
+\end{figure}
+
+\subsection*{Key Components}
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, parsep=0.5em, itemsep=1em]
+   \item \textbf{External Entities:}
+   \begin{itemize}
+      \item \textbf{Customer:} Interacts with the system to place purchase orders, access receipt details, and retrieve website information.
+      \item \textbf{Seller/Administrators:} Responsible for updating website information, managing sales, and maintaining the platform.
+      \item \textbf{Visitor:} Registers or updates personal data and views website information.
+   \end{itemize}
+
+   \item \textbf{Processes:}
+   \begin{itemize}
+      \item \textbf{User Management:} Handles customer orders and provides website information.
+      \item \textbf{Manage Transactions:} Processes transaction details and updates the transaction data store.
+      \item \textbf{Sell/Purchase:} Facilitates product sales and generates invoices.
+      \item \textbf{Website Management:} Updates and maintains website content, ensuring accurate information for users.
+      \item \textbf{Register/Update Personal Data:} Manages personal data from visitors, storing it in the user data store.
+   \end{itemize}
+
+   \item \textbf{Data Stores:}
+   \begin{itemize}
+      \item \textbf{Transaction Data Store:} Stores details of all transactions processed in the system.
+      \item \textbf{Cart Data Store:} Maintains data related to purchase orders and cart activities.
+      \item \textbf{Website Data Store:} Contains updated website information, including sales and content.
+      \item \textbf{User Data Store:} Stores personal information provided by users and visitors.
+   \end{itemize}
+\end{enumerate}
+
+\vspace{2em}
+\subsection*{Data Flows}
+\begin{itemize}[leftmargin=*]
+   \item \textbf{Customer to System:}
+   \begin{itemize}[label=\textbullet]
+      \item Sends purchase orders via the User Management process.
+      \item Receives receipt details and website information.
+   \end{itemize}
+   \item \textbf{Seller/Administrators to System:}
+   \begin{itemize}[label=\textbullet]
+      \item Sends updates to website content through Website Management.
+      \item Receives sales and transactional information.
+   \end{itemize}
+   \item \textbf{Visitor to System:}
+   \begin{itemize}[label=\textbullet]
+      \item Provides personal data through the Register/Update Personal Data process.
+      \item Receives website information.
+   \end{itemize}
+   \item \textbf{Processes to Data Stores:}
+   \begin{itemize}[label=\textbullet]
+      \item \textbf{Manage Transactions:} stores data in the Transaction Data Store.
+      \item \textbf{Sell/Purchase:} updates the Cart Data Store with purchase order details.
+      \item \textbf{Website Management:} updates the Website Data Store with new content.
+      \item \textbf{Register/Update Personal Data:} updates the User Data Store.
+   \end{itemize}
+\end{itemize}
+
+
+\vspace{2em}
+\subsection*{Purpose of the DFD}
+
+This DFD provides a high-level overview of the system's data flows, focusing on:
+\begin{itemize}[label=\textbullet]
+   \item Ensuring proper interaction between users (customers, sellers, visitors) and the system.
+   \item Managing transactions, sales, and website content efficiently.
+   \item Storing critical data in well-defined repositories for accessibility and security.
+\end{itemize}
+
+\pagebreak
+\phantomsection
+\addcontentsline{toc}{section}{User Interface Design}
+\section*{User Interface Design}
+The user interface (UI) of the SHOBAI platform is designed to provide an intuitive, user-friendly experience that caters to both end-users (customers) and merchants. It focuses on simplicity, accessibility, and functionality to ensure seamless navigation and interaction.
+
+\subsection*{UI Design Principles}
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, parsep=0.25em, itemsep=0em]
+   \item \textbf{Simplicity:}
+   \begin{itemize}
+      \item Clean and minimalistic design with easy-to-understand layouts.
+      \item Avoids clutter by presenting essential elements clearly.
+   \end{itemize}
+   \item \textbf{Consistency:}
+   \begin{itemize}
+      \item Uniform design elements (e.g., colors, fonts, buttons) across all pages.
+      \item Standardized navigation to reduce the learning curve.
+   \end{itemize}
+   \item \textbf{Responsiveness:}
+   \begin{itemize}
+      \item Optimized for various devices, including desktops, tablets, and smartphones.
+      \item Ensures the platform is fully functional on smaller screens.
+   \end{itemize}
+   \item \textbf{Accessibility:}
+   \begin{itemize}
+      \item Clear labels and icons to make navigation simple for all users.
+      \item Supports multilingual content (e.g., Bangla and English) for broader reach.
+   \end{itemize}
+\end{enumerate}
+
+\vspace{2em}
+\subsection*{Some core pages}
+\subsubsection*{Authentication Page}
+
+User needs to login or register to use the platform. User can also login with Google or Facebook.
+
+\begin{figure}[H]
+   \centering
+   \setlength{\fboxrule}{0.5pt}
+   \setlength{\fboxsep}{0pt}
+   \fcolorbox{lightgray}{white}{\includegraphics[width=0.95\textwidth]{figures/UI-Authentication.JPG}}
+   \caption*{Authentication Page}
+\end{figure}
+
+
+
+\subsubsection*{Homepage}
+Homepage is the first page that user sees when they open the platform. It shows the latest posts from the stores that user follows.
+\begin{figure}[H]
+   \centering
+   \setlength{\fboxrule}{0.5pt}
+   \setlength{\fboxsep}{0pt}
+   \fcolorbox{lightgray}{white}{\includegraphics[width=0.95\textwidth]{figures/UI-Homepage.JPG}}
+   \caption*{Homepage}
+\end{figure}
+
+\subsubsection*{Store Page}
+Store page is the page that shows all collections of products of a particular store.
+\begin{figure}[H]
+   \centering
+   \setlength{\fboxrule}{0.5pt}
+   \setlength{\fboxsep}{0pt}
+   \fcolorbox{lightgray}{white}{\includegraphics[width=0.95\textwidth]{figures/UI-Store.JPG}}
+   \caption*{Store Page}
+\end{figure}
+
+\subsection*{Create Post Page}
+Merchant can create posts to share updates and promotions from this page.
+\begin{figure}[H]
+   \centering
+   \setlength{\fboxrule}{0.5pt}
+   \setlength{\fboxsep}{0pt}
+   \fcolorbox{lightgray}{white}{\includegraphics[width=0.95\textwidth]{figures/UI-CreatePost.JPG}}
+   \caption*{Create Post Page}
+\end{figure}
+
+\subsubsection*{Marketplace}
+Marketplace shows all the products and stores. User can browse products and stores.
+\begin{figure}[H]
+   \centering
+   \setlength{\fboxrule}{0.5pt}
+   \setlength{\fboxsep}{0pt}
+   \fcolorbox{lightgray}{white}{\includegraphics[width=0.95\textwidth]{figures/UI-Marketplace.JPG}}
+   \caption*{Marketplace}
+\end{figure}
+
+\subsubsection*{Product Page}
+Product page shows the details of a particular product.
+\begin{figure}[H]
+   \centering
+   \setlength{\fboxrule}{0.5pt}
+   \setlength{\fboxsep}{0pt}
+   \fcolorbox{lightgray}{white}{\includegraphics[width=0.95\textwidth]{figures/UI-ProductDetails.JPG}}
+   \caption*{Product Page}
+\end{figure}
+
+\subsubsection*{Cart Page}
+Cart page shows the items that user has added to the cart.
+\begin{figure}[H]
+   \centering
+   \setlength{\fboxrule}{0.5pt}
+   \setlength{\fboxsep}{0pt}
+   \fcolorbox{lightgray}{white}{\includegraphics[width=0.95\textwidth]{figures/UI-Cart.JPG}}
+   \caption*{Cart Page}
+\end{figure}
+
+\subsubsection*{Checkout Page}
+Checkout page shows the summary of the order and the payment options.
+\begin{figure}[H]
+   \centering
+   \setlength{\fboxrule}{0.5pt}
+   \setlength{\fboxsep}{0pt}
+   \fcolorbox{lightgray}{white}{\includegraphics[width=0.95\textwidth]{figures/UI-Checkout.JPG}}
+   \caption*{Checkout Page}
+\end{figure}
+
+\subsection*{Order Placed Page}
+Order Placed page shows the order summary and the payment status.
+\begin{figure}[H]
+   \centering
+   \setlength{\fboxrule}{0.5pt}
+   \setlength{\fboxsep}{0pt}
+   \fcolorbox{lightgray}{white}{\includegraphics[width=0.95\textwidth]{figures/UI-OrderPlaced.JPG}}
+   \caption*{Order Placed Page}
+\end{figure}
+
+\subsection*{Received Orders Page}
+Received Orders page shows the orders that the user has received.
+\begin{figure}[H]
+   \centering
+   \setlength{\fboxrule}{0.5pt}
+   \setlength{\fboxsep}{0pt}
+   \fcolorbox{lightgray}{white}{\includegraphics[width=0.95\textwidth]{figures/UI-ReceivedOrders.JPG}}
+   \caption*{Received Orders Page}
+\end{figure}
+
+\subsection*{Order Details Page}
+Order Details page shows the details of a particular order.
+\begin{figure}[H]
+   \centering
+   \setlength{\fboxrule}{0.5pt}
+   \setlength{\fboxsep}{0pt}
+   \fcolorbox{lightgray}{white}{\includegraphics[width=0.95\textwidth]{figures/UI-OrderDetails.JPG}}
+   \caption*{Order Details Page}
+\end{figure}
+
+\pagebreak
+% Methodology
+\phantomsection
+\addcontentsline{toc}{section}{Methodology}
+\section*{Methodology}
+\subsection*{Agile Development Process}
+The Agile methodology is recommended for the development process, as it emphasizes flexibility, iterative progress, and continuous collaboration. This approach ensures adaptability to changes and helps deliver a final product that aligns effectively with user expectations. Development is divided into sprints, which are short, time-boxed periods where specific tasks are completed. Each sprint focuses on delivering a functional increment of the system, allowing for frequent reviews, user feedback, and course corrections to improve the overall quality and relevance of the project.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/Agile.png}
+    \vspace{1em}
+    \caption{Agile Workflow for a single sprint}
+    \label{fig:agile-workflow}
+\end{figure}
+
+
+\subsection*{Sprints for Developing the Project}
+
+\textbf{Sprint 1: Requirement Analysis and Planning (6 days)}
+\begin{itemize}[label={},leftmargin=0em,parsep=0.25em,itemsep=0.5em]
+   \item Activities:
+   \begin{itemize}[label=\textbullet]
+      \item Conduct stakeholder interviews and finalize requirements.
+      \item Define user stories and acceptance criteria.
+      \item Create the project roadmap and backlog for upcoming sprints.
+   \end{itemize}
+   \item Deliverables:
+   \begin{itemize}[label=\textbullet]
+      \item Detailed requirement document.
+      \item Sprint backlog for future development cycles.
+   \end{itemize}
+\end{itemize}
+
+\textbf{Sprint 2: Basic User Authentication Module (10 days)}
+\begin{itemize}[label={},leftmargin=0em,parsep=0.25em,itemsep=0.5em]
+   \item Activities:
+   \begin{itemize}[label=\textbullet]
+      \item Develop user registration, login, and logout functionalities.
+      \item Set up role-based access control (e.g., customer, merchant, admin).
+      \item Apply security measures like password encryption and validation.
+   \end{itemize}
+   \item Deliverables:
+   \begin{itemize}[label=\textbullet]
+      \item Functional and secure authentication system.
+   \end{itemize}
+\end{itemize}
+
+\textbf{Sprint 3: Store and Product Management (12 days)}
+\begin{itemize}[label={},leftmargin=0em,parsep=0.25em,itemsep=0.5em]
+   \item Activities:
+   \begin{itemize}[label=\textbullet]
+      \item Create the store management module for merchants.
+      \item Enable CRUD operations for products (add, edit, delete, view).
+      \item Integrate product images and stock level tracking.
+   \end{itemize}
+   \item Deliverables:
+   \begin{itemize}[label=\textbullet]
+      \item Operational store and product management module.
+   \end{itemize}
+\end{itemize}
+
+\textbf{Sprint 4: Social Features (8 days)}
+\begin{itemize}[label={},leftmargin=0em,parsep=0.25em,itemsep=0.5em]
+   \item Activities:
+   \begin{itemize}[label=\textbullet]
+      \item Implement post creation for stores to share updates and promotions.
+      \item Enable users to like, comment, and follow stores.
+      \item Design a feed displaying personalized updates for users.
+   \end{itemize}
+   \item Deliverables:
+   \begin{itemize}[label=\textbullet]
+      \item Interactive social feature module ready for use.
+   \end{itemize}
+\end{itemize}
+
+\textbf{Sprint 5: Cart and Checkout System (10 days)}
+\begin{itemize}[label={},leftmargin=0em,parsep=0.25em,itemsep=0.5em]
+   \item Activities:
+   \begin{itemize}[label=\textbullet]
+      \item Develop the shopping cart system with functionalities to add, remove, and update items.
+      \item Create the checkout workflow, including address selection and order review.
+      \item Implement basic order placement features.
+   \end{itemize}
+   \item Deliverables:
+   \begin{itemize}[label=\textbullet]
+      \item Fully functional cart and checkout module.
+   \end{itemize}
+\end{itemize}
+
+\textbf{Sprint 6: Payment Integration (7 days)}
+\begin{itemize}[label={},leftmargin=0em,parsep=0.25em,itemsep=0.5em]
+   \item Activities:
+   \begin{itemize}[label=\textbullet]
+      \item Integrate payment gateways such as bKash and Nagad.
+      \item Develop secure transaction handling, including success and failure scenarios.
+      \item Test payment workflows with dummy data.
+   \end{itemize}
+   \item Deliverables:
+   \begin{itemize}[label=\textbullet]
+      \item Seamless and secure payment system.
+   \end{itemize}
+\end{itemize}
+
+\textbf{Sprint 7: Order and Shipment Management (9 days)}
+\begin{itemize}[label={},leftmargin=0em,parsep=0.25em,itemsep=0.5em]
+   \item Activities:
+   \begin{itemize}[label=\textbullet]
+      \item Build the order tracking system with status updates (e.g., placed, shipped, delivered).
+      \item Develop the shipment management module, including address and delivery tracking.
+      \item Set up notifications for order and shipment updates.
+   \end{itemize}
+   \item Deliverables:
+   \begin{itemize}[label=\textbullet]
+      \item Functional order and shipment management system.
+   \end{itemize}
+\end{itemize}
+
+\textbf{Sprint 8: Admin Dashboard (12 days)}
+\begin{itemize}[label={},leftmargin=0em,parsep=0.25em,itemsep=0.5em]
+   \item Activities:
+   \begin{itemize}[label=\textbullet]
+      \item Create an admin interface for monitoring platform activities.
+      \item Add tools for managing users, stores, and resolving disputes.
+      \item Implement analytics for tracking platform performance.
+   \end{itemize}
+   \item Deliverables:
+   \begin{itemize}[label=\textbullet]
+      \item Comprehensive admin dashboard with reporting tools.
+   \end{itemize}
+\end{itemize}
+
+\textbf{Sprint 9: Final Testing and Feedback (8 days)}
+\begin{itemize}[label={},leftmargin=0em,parsep=0.25em,itemsep=0.5em]
+   \item Activities:
+   \begin{itemize}[label=\textbullet]
+      \item Perform system-wide testing, including unit, integration, and user acceptance testing (UAT).
+      \item Address bugs and implement last-minute fixes based on stakeholder feedback.
+      \item Conduct performance and security testing.
+   \end{itemize}
+   \item Deliverables:
+   \begin{itemize}[label=\textbullet]
+      \item Stable and refined system ready for deployment.
+   \end{itemize}
+\end{itemize}
+
+\textbf{Sprint 10: Deployment and Post-Launch Support (6 days)}
+\begin{itemize}[label={},leftmargin=0em,parsep=0.25em,itemsep=0.5em]
+   \item Activities:
+   \begin{itemize}[label=\textbullet]
+      \item Deploy the system to the production environment using CI/CD pipelines.
+      \item Monitor the live system for any issues or bugs.
+      \item Provide post-launch support and gather feedback for future improvements.
+   \end{itemize}
+   \item Deliverables:
+   \begin{itemize}[label=\textbullet]
+      \item Deployed system with ongoing post-launch monitoring.
+   \end{itemize}
+\end{itemize}
+
+
+
+\vspace{2em}
+\textbf{Overall Timeline}
+\begin{table}[H]
+\begin{tabularx}{0.8\textwidth}{Xp{3cm}l}
+\textbf{Sprint} & \textbf{Duration} & \textbf{Cumulative Days} \\
+Sprint 1: Planning & 6 days & 6 days \\
+Sprint 2: Authentication & 10 days & 16 days \\
+Sprint 3: Store Management & 12 days & 28 days \\
+Sprint 4: Social Features & 8 days & 36 days \\
+Sprint 5: Cart \& Checkout & 10 days & 46 days \\
+Sprint 6: Payment & 7 days & 53 days \\
+Sprint 7: Order Management & 9 days & 62 days \\
+Sprint 8: Admin Dashboard & 12 days & 74 days \\
+Sprint 9: Testing & 8 days & 82 days \\
+Sprint 10: Deployment & 6 days & 88 days \\
+\end{tabularx}
+\caption{Sprint Durations}
+\label{tab:sprint-durations}
+\end{table}
+Total Project Duration: 88 days ($\sim$ 3 months)
+
+
+
+
+
+
+
+
+
+
+
+
+\pagebreak
+% Tools & Technologies
+\phantomsection
+\addcontentsline{toc}{section}{Tools \& Technologies}
+\section*{Tools \& Technologies}
+\begin{itemize}[label={},leftmargin=0em,parsep=0.5em,itemsep=0.5em]
+   \item \textbf{Frontend}:
+      \begin{itemize}[label=\textbullet]
+         \item Next.js (for server-side rendering)
+         \item Redux (for state management)
+         \item Tailwind CSS (for utility-first styling)
+      \end{itemize}
+   \item \textbf{Backend}:
+      \begin{itemize}[label=\textbullet]
+         \item Django (for rapid development)
+         \item PostgreSQL (for data storage)
+         \item JWT (for secure authentication)
+      \end{itemize}
+   \item \textbf{DevOps}:
+      \begin{itemize}[label=\textbullet]
+         \item Docker (for containerization)
+         \item NGINX (for web server)
+         \item AWS S3 (for scalable storage)
+      \end{itemize}
+\end{itemize}
+
+% Testing Plan
+\phantomsection
+\addcontentsline{toc}{section}{Testing Plan}
+\section*{Testing Plan}
+Testing is a critical phase in the development lifecycle to ensure that the system operates as intended, meets user requirements, and maintains quality standards. Proper testing not only enhances system reliability but also minimizes long-term costs by identifying and resolving issues early in the development process. Addressing defects during the testing phase is significantly more cost-effective than fixing them after deployment.
+
+\subsection*{Types of Testing}
+\begin{itemize}
+    \item \textbf{Unit Testing:} Ensures the proper functionality of individual components or modules by isolating them and verifying that each performs as expected.
+    \item \textbf{Integration Testing:} Validates the interaction and data flow between different modules to ensure they work together seamlessly.
+    \item \textbf{User Acceptance Testing (UAT):} Involves end-users to evaluate the system's usability, functionality, and performance, ensuring it meets their expectations and requirements.
+\end{itemize}
+
+% Maintenance & Scalability
+\phantomsection
+\addcontentsline{toc}{section}{Maintenance \& Scalability}
+\section*{Maintenance \& Scalability}
+
+\subsection*{Maintenance}
+Maintenance ensures the system remains functional, reliable, and adaptable over time. It involves identifying and addressing issues, updating features, and optimizing performance to meet evolving user needs.
+\begin{itemize}
+    \item \textbf{Bug Fixes:} Resolve system errors and defects reported post-deployment to ensure seamless functionality.
+    \item \textbf{Feature Updates:} Incorporate user feedback to add or refine features, keeping the platform competitive and relevant.
+    \item \textbf{System Optimization:} Enhance system performance through routine checks and updates to minimize downtime and maintain efficiency.
+    \item \textbf{Security Updates:} Regularly update security protocols to protect user data and maintain trust.
+\end{itemize}
+
+\subsection*{Scalability}
+Scalability ensures the system can handle increased load and user demand without performance degradation. It involves optimizing resource utilization, scaling infrastructure, and implementing load balancing techniques.
+\begin{itemize}
+    \item \textbf{Resource Optimization:} Efficiently manage server resources to handle increased traffic.
+    \item \textbf{Infrastructure Scaling:} Implement cloud-based solutions to scale up or down as needed.
+    \item \textbf{Load Balancing:} Distribute traffic across multiple servers to maintain optimal performance.
+\end{itemize}
+
+% Conclusion
+\phantomsection
+\addcontentsline{toc}{section}{Conclusion}
+\section*{Conclusion}
+The SHOBAI platform represents an innovative solution to empower small and medium-sized businesses (SMBs) in Bangladesh by addressing their digitalization challenges. By integrating e-commerce functionalities with social media features, SHOBAI aims to enhance visibility, streamline operations, and foster consumer trust. The platform's emphasis on user-friendliness, secure transactions, and scalability ensures it can adapt to growing demands and market changes.
+
+The detailed development plan, robust testing strategies, and focus on maintenance and scalability demonstrate SHOBAI's commitment to providing a reliable and sustainable solution. Through this initiative, the platform has the potential to transform the way SMBs operate, promoting entrepreneurship and contributing to economic growth. With continued optimization and user-centered updates, SHOBAI is well-positioned to become a leader in the digital marketplace landscape.
+
+
+\end{document}

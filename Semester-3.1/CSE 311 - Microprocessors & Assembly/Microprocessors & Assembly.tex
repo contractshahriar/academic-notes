@@ -1,0 +1,92 @@
+\documentclass[oneside]{book}
+\usepackage[nomarginpar, margin=1.27cm]{geometry}
+\input{/Users/shahriararfin/Workspace/LaTex/#Packages/Preamble.tex}
+\input{/Users/shahriararfin/Workspace/LaTex/#Packages/Syntax.tex}
+
+\title{Theory of Computation Handbook}
+\author{Shahriar Arefin}
+\date{Spring 24}
+
+% Include preamble
+\input{preamble/Preamble}
+\input{preamble/Code}
+
+
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+% Create the title page
+\include{chapters/Titlepage}
+
+\frontmatter
+\pagenumbering{Roman}
+% Table of contents
+\tableofcontents
+
+
+% Main content
+\mainmatter % Switch to Arabic numbering for main chapters
+
+
+% Chapters
+\include{chapters/Introduction}
+\include{chapters/Flags}
+\include{chapters/FlowControl}
+\include{chapters/Logic}
+\include{chapters/Shift}
+\include{chapters/MemorySegmentation}
+\include{chapters/AddressingModes}
+\include{chapters/Pipelining}
+
+% \begin{enumerate}[itemsep=2ex]
+%    \item A microprocessor is called the brain' of computer- why? Draw the block diagram of 8086 architecture.
+   
+%    \item Find out the addressing modes of the operands present ni the following instructions (Both Source and Destination) and calculate the physical address of the memory operands only:\\
+%    CMP AL, [BX]\\
+%    SUB AX, DX\\
+%    MOV AX, A[SI]\\
+%    MOV AX, [DI]\\
+%    CALL SUM\\
+%    HLT\\
+%    IN AX, DX\\
+%    MOV AL, A[BX][SI]\\
+%    where, SS=0123H, DS=0124H, ES=0987H, CS=0678H, IP=0956H, Sl= 0456H, DI 0378H, BX=0567H, A=09H, SUM=0089H.
+
+
+%    \item Write a short note on the following (answer any 2).\\
+%    i. EU\\
+%    ii. Stack\\
+%    iii. ALU\\
+%    iv. Status Register
+
+%    \item Consider the following instructions and mention register used by these(answer
+%    any 4):\\
+%    i. MUL\\
+%    ii. OUT\\
+%    iii. LOOP\\
+%    iv. PUSH\\
+%    v. INT 21H( for single character input)\\
+%    vi. INT 21H( for single character output)\\
+%    vii. INT 21H( for string output)
+
+%    \item What are the basic components of a microprocessor? Draw the block diagram of a whole computing system and mention each section. Why is clock mandatory in digital circuit?
+
+%    \item Write some lines by yourself about pipelining concept that has implemented elementary basis in 8086 architecture. How does the processor get speedup by this feature?
+
+%    \item Explain the role of AX and DX registers by MUL, DIV operations and IN,OUT operations.
+% \end{enumerate}
+
+
+% \textbf{A processor is N-bit” - what does it imply? From address bus, data bus and size of ALU, and registers, which effects the processor length? Shortly describe BIU.}
+   
+% The bit-length of a processor is mainly influenced by the data bus, ALU, and registers. These elements determine the amount of data it can process and store in one go.
+
+% \textbf{Implications of a Processor Being "N-bit":}
+
+% \begin{itemize}
+%    \item \textbf{Data Bus:} An $N$-bit processor can process $N$ bits of data simultaneously. E.g: a 16-bit processor can process 16 bits of data in parallel.
+%    \item \textbf{Address Bus:} An $N$-bit address bus means the processor can access $2^N$ memory locations (bytes).
+%    \item \textbf{Size of Registers:} An $N$-bit processor typically has $N$-bit registers, meaning they can store $N$-bits of data or addresses in a single register.
+%    \item \textbf{Arithmetic Logic Unit (ALU):} An $N$-bit processor typically has $N$-bits wide ALU, so it can perform operations on $N$-bit numbers, affecting overall processing speed and capacity.
+% \end{itemize}
+\end{document}

@@ -1,0 +1,44 @@
+Fall-23
+- Hoffer and Kandell SDLC
+- PERT
+- List the steps to find the critical path of a project (Final)
+
+Spring-21
+- Define Systems Development Life Cycle (SDLC). Analyze SDLC according to Prof. Kendall. (CT)
+- Define and explain Agile principles in details. (CT)
+- a. Explain how agile approaches involve discovering systems requirements.
+- b. Discuss briefly about Systems Development Life Cycles (SDLC) with diagram.
+- Suppose University of Asia Pacific is looking for a system analyst to design and develop an alumni portal for all of the former students. Now you are being asked to do the job. Perform necessary requirement analysis like Interviewing, Questionnaires, Review of Records, and Observation.
+- PERT Calculate the critical path. Determine how the slack is zero (0) for Activity A.
+
+Suddenly A, B, and C have come to visit D's house. As they met after a long time they
+wanted to enjoy their time together and decided to visit a historical place. Hence, they
+decided to go the historical place by Uber. Uber is the most popular ‘transport service
+providing app’ in our country. To get service uisng the app we need to register in the app
+using our location, mobile number and email address. Uber app has to collect users’
+information. Uber provides the services through drivers and received the payment from us.
+As the driver was experienced, so ‘A’ was satisfied with the services. So ‘A’ gave him
+positive feedback. (FINAL)
+- Discover the purpose of the use case diagram.
+- Analysis and design Uber's system using use case diagram.
+
+Fall-21
+- Explain agile values in details
+- Discuss briefly about the agile methodology
+- Design and explain Food Panda's use case diagram
+
+Fall-20
+- b. You need to design an online movie ticket booking system. User need to register for the first time, then he can login. After login, a user can choose movie theater, and show date and time. Then system shows list of available movies and user can choose any of them. There are two types of tickets: premier and general, user can buy any type. User can pay ticket fare by bkash, rocket, or credit card. After a user buys a ticket, system updates the available seat information. Draw the use case diagram of the online movie ticket booking system. (MID)
+
+- Draw a use case diagram for a library management system. Assume four actors: (FINAL)
+• General Member: does not have access to the original copies of books
+• Librarian: tasks like selecting, developing, cataloguing and classifying
+library resources, answering readers' enquiries, using library systems and
+specialist computer applications, management of staff, including
+recruitment, training and/or supervisory duties etc.
+• Vendor: supplies books
+• Elite Member: has access to the original copies of books.
+b. Discuss the ‘Extend’ and ‘Include’ relationships that are used in use case diagrams
+with proper examples
+
+- PERT How will the project schedule be affected if i. A is delayed by 2 weeks ii. C is delayed by 1 week

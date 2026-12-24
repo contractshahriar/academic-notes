@@ -1,0 +1,425 @@
+{\large\textbf{Components:}}
+
+Wavelength Division Multiplexing (WDM) is a fiber-optic transmission technique that enables the use of multiple light wavelengths (or colors) to send data over the same medium. Two or more colors of light can travel on one fiber, and several signals can be transmitted in an optical waveguide at differing wavelengths or frequencies on the optical spectrum.
+
+\textbf{Pseudo-Random Bit Sequence Generator:}\\
+Generates a Pseudo Random Binary Sequence (PRBS) according to different operation modes. The bit sequence is designed to approximate the characteristics of random data.
+
+\vspace{1ex}
+\textbf{NRZ Pulse Generator:}\\
+Generates a Non Return to Zero (NRZ) coded signal.
+
+\vspace{1ex}
+\textbf{CW Laser:}\\
+Generates a continuous wave (CW) optical signal. 
+
+\vspace{1ex}
+\textbf{Mach-Zehnder Modulator:}\\
+Simulates a Mach-Zehnder modulator using an analytical model. 
+
+\vspace{1ex}
+\textbf{Oscilloscope Visualizer:}\\
+This visualizer allows the user to calculate and display electrical signals in the time domain. It can display the signal amplitude and autocorrelation. 
+
+\vspace{1ex}
+\textbf{Optical Power Meter:}\\
+This visualizer allows the user to calculate and display the average power of optical signals. It can also calculate the power for polarizations $X$ and $Y$. 
+
+\vspace{1ex}
+\textbf{Electrical Power Meter Visualizer:}\\
+This visualizer allows the user to calculate and display the average power of electrical signals. It can also calculate the $AC$ and $DC$ power. 
+
+\vspace{1ex}
+\textbf{Optical Spectrum Analyzer:}\\
+This visualizer allows the user to calculate and display optical signals in the frequency domain. It can display the signal intensity, power spectral density, phase, group delay and dispersion for polarizations $X$ and $Y$. 
+
+\vspace{2ex}
+\textbf{RF Spectrum Analyzer:}\\
+This visualizer allows the user to calculate and display electrical signals in the frequency domain. It can display the signal intensity, power spectral density and phase. 
+
+\vspace{2ex}
+\textbf{Optical Fiber:}\\
+The optical fiber component simulates the propagation of an optical field in a single-mode fiber with the dispersive and nonlinear effects taken into account by a direct numerical integration of the modified nonlinear Schrödinger (NLS) equation (when the scalar case is considered) and a system of two, coupled NLS equations when the polarization state of the signal is arbitrary. The optical sampled signals reside in a single frequency band, hence the name total field. The parameterized signals and noise bins are only attenuated. 
+
+\vspace{2ex}
+\textbf{Photodetector PIN:}\\
+PIN photodiode. 
+
+\vspace{2ex}
+\textbf{Low Pass Bessel Filter:}\\
+Filter with a Bessel frequency transfer function. 
+
+\vspace{2ex}
+\textbf{3R Regenerator:}\\
+This component regenerates an electrical signal. 
+
+\vspace{2ex}
+\textbf{BER Analyzer:}\\
+This visualizer allows the user to calculate and display the bit error rate (BER) of an electrical signal automatically. It can estimate the BER using different algorithms such as Gaussian and Chi-Squared and derive different metrics from the eye diagram, such as Q factor, eye opening, eye closure, extinction ratio, eye height, jitter, etc. It can also take in account Forward Error Correction (FEC), plot BER patterns and estimate system penalties and margins. 
+
+
+
+
+\pagebreak
+\begin{center}
+   \textbf{\Large{4x1 WDM System Model}}
+\end{center}
+
+\vspace{4ex}
+{\large\textbf{Diagrams:}}\\
+\fontsize{9pt}{14pt}\selectfont
+
+\begin{figure}[th]
+   \centering
+   \includegraphics[width=\textwidth]{figures/lab2/wdm model.JPG}
+   \caption{4$\times$1 Wavelength Division Multiplexing (WDM) System Model}
+\end{figure}
+
+\vspace{5ex}
+\textbf{\large{For 20km optical fiber length \& loop 2:}}
+
+\textbf{Optical Power (Rx) and Electrical Power (Tx):}
+
+\vspace{2ex}
+\begin{tabularx}{\textwidth}{II}
+   \multicolumn{2}{c}{\includegraphics[width=0.45\textwidth]{figures/lab2/20km/Optical power.JPG}}\\
+   \multicolumn{2}{c}{Optical power}\\\\
+   \includegraphics[width=0.45\textwidth]{figures/lab2/20km/Electrical Power 1.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/20km/Electrical Power 2.JPG}\\
+   \ccell{Electrical Power for 193.1 THz}&
+   \ccell{Electrical Power for 193.2 THz}\\\\
+   \includegraphics[width=0.45\textwidth]{figures/lab2/20km/Electrical Power 3.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/20km/Electrical Power 4.JPG}\\
+   \ccell{Electrical Power for 193.3 THz}&
+   \ccell{Electrical Power for 193.4 THz}\\
+\end{tabularx}
+
+\pagebreak
+\textbf{Eye Diagram:}
+
+\vspace{2ex}
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.45\textwidth]{figures/lab2/20km/193.1.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/20km/193.2.JPG}\\
+   \ccell{For 193.1 THz}&
+   \ccell{For 193.2 THz}
+   \\\\
+   \includegraphics[width=0.45\textwidth]{figures/lab2/20km/193.3.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/20km/193.4.JPG}\\
+   \ccell{For 193.3 THz}&
+   \ccell{For 193.4 THz}
+   \\\\
+\end{tabularx}
+
+\vspace{2ex}
+\begin{center}
+   \begin{tabular}{lll}
+      \textbf{Frequency (THz)}&
+      \textbf{Max. Q Factor}&
+      \textbf{Min BER} \\
+      193.1 $THz$ & 19.1462 & 1.46887$e$-084\\
+      193.2 $THz$ & 12.2603 & 4.19659$e$-035\\
+      193.3 $THz$ & 10.7327 & 1.96235$e$-027\\
+      193.4 $THz$ & 19.4828 & 4.68029$e$-085\\
+   \end{tabular}
+\end{center}
+
+
+\pagebreak
+\textbf{Oscilloscope:}
+
+\vspace{2ex}
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.45\textwidth]{figures/lab2/20km/Oscilloscope 1.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/20km/Oscilloscope 2.JPG}\\
+   \ccell{For 193.1 THz}&
+   \ccell{For 193.2 THz}\\\\
+   \includegraphics[width=0.45\textwidth]{figures/lab2/20km/Oscilloscope 3.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/20km/Oscilloscope 4.JPG}\\
+   \ccell{For 193.3 THz}&
+   \ccell{For 193.4 THz}
+\end{tabularx}
+
+\pagebreak
+\textbf{RF Spectrum:}
+
+\vspace{2ex}
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.45\textwidth]{figures/lab2/20km/RF Spectrum 1.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/20km/RF Spectrum 2.JPG}\\
+   \ccell{For 193.1 THz}&
+   \ccell{For 193.2 THz}
+   \\\\
+   \includegraphics[width=0.45\textwidth]{figures/lab2/20km/RF Spectrum 3.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/20km/RF Spectrum 4.JPG}\\
+   \ccell{For 193.3 THz}&
+   \ccell{For 193.4 THz}
+   \\\\
+\end{tabularx}
+
+\pagebreak
+\textbf{Optical Spectrum:}\\[2ex]
+\begin{center}
+   \includegraphics[width=0.65\textwidth]{figures/lab2/20km/Optical Spectrum.JPG}
+\end{center}
+
+\vspace{5ex}
+\textbf{WDM Analyzer:}\\[2ex]
+\begin{center}
+   \includegraphics[width=\textwidth]{figures/lab2/20km/wdm analyzer.JPG}
+\end{center}
+
+\pagebreak
+\textbf{\large{For 80km optical fiber length \& loop 2:}}
+
+\textbf{Optical Power (Rx) and Electrical Power (Tx):}
+
+\vspace{2ex}
+\begin{tabularx}{\textwidth}{II}
+   \multicolumn{2}{c}{\includegraphics[width=0.45\textwidth]{figures/lab2/80km/Optical power.JPG}}\\
+   \multicolumn{2}{c}{Optical power}\\\\
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Electrical Power 1.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Electrical Power 2.JPG}\\
+   \ccell{Electrical Power for 193.1 THz}&
+   \ccell{Electrical Power for 193.2 THz}\\\\
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Electrical Power 3.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Electrical Power 4.JPG}\\
+   \ccell{Electrical Power for 193.3 THz}&
+   \ccell{Electrical Power for 193.4 THz}\\
+\end{tabularx}
+
+\pagebreak
+\textbf{Eye Diagram:}
+
+\vspace{2ex}
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/193.1.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/193.2.JPG}\\
+   \ccell{For 193.1 THz}&
+   \ccell{For 193.2 THz}
+   \\\\
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/193.3.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/193.4.JPG}\\
+   \ccell{For 193.3 THz}&
+   \ccell{For 193.4 THz}
+   \\\\
+\end{tabularx}
+
+\vspace{2ex}
+\begin{center}
+   \begin{tabular}{lll}
+      \textbf{Frequency (THz)}&
+      \textbf{Max. Q Factor}&
+      \textbf{Min BER} \\
+      193.1 $THz$ & 27.2882 & 2.58205$e$-164\\
+      193.2 $THz$ & 30.1408 & 6.28342$e$-200\\
+      193.3 $THz$ & 28.4681 & 1.26488$e$-178\\
+      193.4 $THz$ & 28.7856 & 1.42485$e$-182\\
+   \end{tabular}
+\end{center}
+
+
+\pagebreak
+\textbf{Oscilloscope:}
+
+\vspace{2ex}
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Oscilloscope 1.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Oscilloscope 2.JPG}\\
+   \ccell{For 193.1 THz}&
+   \ccell{For 193.2 THz}\\\\
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Oscilloscope 3.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Oscilloscope 4.JPG}\\
+   \ccell{For 193.3 THz}&
+   \ccell{For 193.4 THz}
+\end{tabularx}
+
+\pagebreak
+\textbf{RF Spectrum:}
+
+\vspace{2ex}
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/RF Spectrum 1.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/RF Spectrum 2.JPG}\\
+   \ccell{For 193.1 THz}&
+   \ccell{For 193.2 THz}
+   \\\\
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/RF Spectrum 3.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/RF Spectrum 4.JPG}\\
+   \ccell{For 193.3 THz}&
+   \ccell{For 193.4 THz}
+   \\\\
+\end{tabularx}
+
+\pagebreak
+\textbf{Optical Spectrum:}\\[2ex]
+\begin{center}
+   \includegraphics[width=0.65\textwidth]{figures/lab2/80km/Optical Spectrum.JPG}
+\end{center}
+
+\vspace{5ex}
+\textbf{WDM Analyzer:}\\[2ex]
+\begin{center}
+   \includegraphics[width=\textwidth]{figures/lab2/80km/wdm analyzer.JPG}
+\end{center}
+
+% ================================ 
+\pagebreak
+\textbf{\large{For 80km optical fiber length \& loop 2:}}
+
+\textbf{Optical Power (Rx) and Electrical Power (Tx):}
+
+\vspace{2ex}
+\begin{tabularx}{\textwidth}{II}
+   \multicolumn{2}{c}{\includegraphics[width=0.45\textwidth]{figures/lab2/80km/Optical power.JPG}}\\
+   \multicolumn{2}{c}{Optical power}\\\\
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Electrical Power 1.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Electrical Power 2.JPG}\\
+   \ccell{Electrical Power for 193.1 THz}&
+   \ccell{Electrical Power for 193.2 THz}\\\\
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Electrical Power 3.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Electrical Power 4.JPG}\\
+   \ccell{Electrical Power for 193.3 THz}&
+   \ccell{Electrical Power for 193.4 THz}\\
+\end{tabularx}
+
+\pagebreak
+\textbf{Eye Diagram:}
+
+\vspace{2ex}
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/193.1.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/193.2.JPG}\\
+   \ccell{For 193.1 THz}&
+   \ccell{For 193.2 THz}
+   \\\\
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/193.3.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/193.4.JPG}\\
+   \ccell{For 193.3 THz}&
+   \ccell{For 193.4 THz}
+   \\\\
+\end{tabularx}
+
+\vspace{2ex}
+\begin{center}
+   \begin{tabular}{lll}
+      \textbf{Frequency (THz)}&
+      \textbf{Max. Q Factor}&
+      \textbf{Min BER} \\
+      193.1 $THz$ & 19.7128 & 8.17377$e$-087\\
+      193.2 $THz$ & 19.2176 & 1.28863$e$-082\\
+      193.3 $THz$ & 20.7363 & 7.92291$e$-096\\
+      193.4 $THz$ & 20.9508 & 9.08317$e$-098\\
+   \end{tabular}
+\end{center}
+
+
+\pagebreak
+\textbf{Oscilloscope:}
+
+\vspace{2ex}
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Oscilloscope 1.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Oscilloscope 2.JPG}\\
+   \ccell{For 193.1 THz}&
+   \ccell{For 193.2 THz}\\\\
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Oscilloscope 3.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Oscilloscope 4.JPG}\\
+   \ccell{For 193.3 THz}&
+   \ccell{For 193.4 THz}
+\end{tabularx}
+
+\pagebreak
+\textbf{RF Spectrum:}
+
+\vspace{2ex}
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/RF Spectrum 1.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/RF Spectrum 2.JPG}\\
+   \ccell{For 193.1 THz}&
+   \ccell{For 193.2 THz}
+   \\\\
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/RF Spectrum 3.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/RF Spectrum 4.JPG}\\
+   \ccell{For 193.3 THz}&
+   \ccell{For 193.4 THz}
+   \\\\
+\end{tabularx}
+
+% ================================
+
+\pagebreak
+
+\begin{center}
+   \textbf{\Large{16x1 WDM System Model}}
+\end{center}
+
+\begin{figure}[th]
+   \centering
+   \includegraphics[width=\textwidth]{figures/lab2/16x1/wdm model.JPG}
+   \caption{16$\times$1 Wavelength Division Multiplexing (WDM) System Model}
+\end{figure}
+
+\vspace{5ex}
+\textbf{Eye Diagram:}
+
+\vspace{2ex}
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.45\textwidth]{figures/lab2/16x1/193.1.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/16x1/194.6.JPG}\\
+   \ccell{For 193.1 THz}&
+   \ccell{For 194.6 THz}
+   \\\\
+\end{tabularx}
+
+\vspace{2ex}
+\begin{center}
+   \begin{tabular}{lll}
+      \textbf{Frequency (THz)}&
+      \textbf{Max. Q Factor}&
+      \textbf{Min BER} \\
+      193.1 $THz$ & 16.368 & 1.56354$e$-060\\
+      194.6 $THz$ & 20.834 & 1.04561$e$-096\\
+   \end{tabular}
+\end{center}
+
+
+\pagebreak
+\textbf{Optical Power (Rx) and Electrical Power (Tx):}\\
+\begin{tabularx}{\textwidth}{II}
+   \multicolumn{2}{c}{\includegraphics[width=0.45\textwidth]{figures/lab2/80km/Optical power.JPG}}\\
+   \multicolumn{2}{c}{Optical power}\\
+
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Electrical Power 1.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/80km/Electrical Power 2.JPG}\\
+   \ccell{Electrical Power for 193.1 THz}&
+   \ccell{Electrical Power for 194.6 THz}
+\end{tabularx}
+
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.45\textwidth]{figures/lab2/16x1/Oscilloscope 1.jpg}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/16x1/Oscilloscope 2.jpg}\\
+   \ccell{For 193.1 THz}&
+   \ccell{For 194.6 THz}
+\end{tabularx}
+
+
+\begin{tabularx}{\textwidth}{II}
+   \includegraphics[width=0.45\textwidth]{figures/lab2/16x1/RF Spectrum 1.JPG}&
+   \includegraphics[width=0.45\textwidth]{figures/lab2/16x1/RF Spectrum 16.jpg}\\
+   \ccell{For 193.1 THz}&
+   \ccell{For 194.6 THz}
+\end{tabularx}
+
+\pagebreak
+\textbf{WDM Analyzer:}\\[2ex]
+\begin{center}
+   \includegraphics[width=\textwidth]{figures/lab2/16x1/wdm analyzer.JPG}
+\end{center}
+
+
+\vspace{5ex}
+\textbf{Optical Spectrum:}\\[2ex]
+\begin{center}
+   \includegraphics[width=0.55\textwidth]{figures/lab2/16x1/Optical Spectrum.jpg}
+\end{center}

@@ -1,0 +1,405 @@
+\chapter{Flow Control}
+
+\section{Sequential Flow}
+The default execution mode where instructions are executed one after the other in the order they appear in memory.
+
+\begin{center}
+   \begin{tabular}{ll}
+      \lstinline|MOV AX, 5H|\\
+      \lstinline|ADD AX, 2H|\\
+   \end{tabular}
+\end{center}
+
+\section{Branching (Jumps)}
+Alters the sequence of execution by jumping to another part of the program.
+
+
+\subsection{Unconditional Branching}
+Directly transfers control to a specified address.
+Syntax: \lstinline|JMP LABEL|
+
+
+\begin{lstlisting}
+   .MODEL SMALL
+   
+   .CODE
+   MAIN PROC
+       MOV AX, @DATA      ; Initialize data segment
+       MOV DS, AX
+   
+       JMP SKIP           ; Jump to SKIP label
+   
+       MOV AX, 1234h      ; This will be skipped
+   
+   SKIP:   
+       MOV AH, 4Ch        ; DOS terminate function
+       INT 21h            ; Exit program
+   MAIN ENDP
+   END MAIN
+\end{lstlisting}
+
+\vspace{1em}
+\subsection{Conditional Branching}
+
+Transfers control based on the evaluation of a condition or the status of flags.
+Syntax: \lstinline|Jxx LABEL|
+
+\subsubsection{Range of a Conditional Jump}
+Jump distance for short jump range is: 127 bytes forward. 128 bytes backward. Forward Jumps are the easiest of the two to work with. They use relative offset values from 00h to 7Fh which enable program execution to jump to another instruction with a maximum of 127 bytes in-between them.
+
+\subsubsection{How the CPU Implements a Conditional Jump}
+The CPU checks the FLAGS register to determine the result of the last operation. The status flags (e.g., Zero Flag (ZF), Sign Flag (SF), Carry Flag (CF)) indicate specific conditions. If the condition for the jump (based on the FLAGS register) is true, the Instruction Pointer (IP) is adjusted to the address of the destination label, causing the program to jump there. Otherwise, it proceeds sequentially.
+
+$\bigstar$ Conditional jumps itself do not modify the FLAGS register.
+
+\pagebreak
+\subsubsection{Conditional Jump Instructions}
+\begin{tabularx}{\textwidth}{p{6cm}Xl}
+   \textbf{Symbol}
+   & \textbf{Description}
+   & \textbf{Condition for Jumps} \\
+\end{tabularx}
+
+\vspace{1em}
+\textit{Signed Jumps}\\
+\begin{tabularx}{\textwidth}{p{6cm}Xl}
+   \texttt{\lstinline|JG| / JNLE}
+   & Jump if Greater
+   & ZF = 0 and SF = OF \\
+
+   \texttt{\lstinline|JGE| / JNL}
+   & Jump if Greater or Equal
+   & SF = OF \\
+
+   \texttt{\lstinline|JL| / JNGE}
+   & Jump if Less
+   & SF <> OF \\
+
+   \texttt{\lstinline|JLE| / JNG}
+   & Jump if Less or Equal
+   & ZF = 1 or SF <> OF \\
+\end{tabularx}
+
+\vspace{1em}
+\textit{Unsigned Jumps}\\
+\begin{tabularx}{\textwidth}{p{6cm}Xl}
+   \texttt{JA / JNBE}
+   & Jump if Above (Unsigned)
+   & CF = 0 and ZF = 0 \\
+
+   \texttt{JAE / JNB}
+   & Jump if Above or Equal (Unsigned)
+   & CF = 0 \\
+
+   \texttt{JB / JNAE}
+   & Jump if Below (Unsigned)
+   & CF = 1 \\
+
+   \texttt{JBE / JNA}
+   & Jump if Below or Equal (Unsigned)
+   & CF = 1 or ZF = 1 \\
+\end{tabularx}
+
+\vspace{2em}
+\textit{Single-Flag Jumps}\\
+\begin{tabularx}{\textwidth}{p{6cm}Xl}
+   \texttt{\lstinline|JE / JZ|}
+   & Jump if Equal / Zero
+   & ZF = 1 \\
+
+   \texttt{\lstinline|JNE / JNZ|}
+   & Jump if Not Equal / Not Zero
+   & ZF = 0 \\
+
+   \texttt{JC}
+   & Jump if Carry
+   & CF = 1 \\
+
+   \texttt{JNC}
+   & Jump if No Carry
+   & CF = 0 \\
+
+   \texttt{JO}
+   & Jump if Overflow
+   & OF = 1 \\
+
+   \texttt{JNO}
+   & Jump if No Overflow
+   & OF = 0 \\
+
+   \texttt{JS}
+   & Jump if Sign
+   & SF = 1 \\
+
+   \texttt{JNS}
+   & Jump if No Sign
+   & SF = 0 \\
+
+   \texttt{JP / JPE}
+   & Jump if Parity Even
+   & PF = 1 \\
+
+   \texttt{JNP / JPO}
+   & Jump if Parity Odd
+   & PF = 0 \\
+\end{tabularx}
+
+\vspace{2em}
+\subsection{The CMP Instruction}
+The \lstinline|CMP| instruction compares destination and source by computing destination contents \textbf{minus} source contents. The result is not stored, but the flags are
+affected.
+\begin{center}
+   \lstinline|CMP destination, source|
+\end{center}
+The operands of CMP may not both be memory locations. Destination may not be a const.\newline
+\textbf{Note:} \lstinline|CMP| is just like \lstinline|SUB| except that destination is not changed.
+
+\vspace{0.5em}
+\begin{lstlisting}
+   CMP AX, BX  ; Compare AX with BX (AX - BX)
+   JZ Equal    ; Jump if AX == BX (ZF = 1)
+   JG Greater  ; Jump if AX > BX (ZF = 0 and SF = OF)
+   JL Less     ; Jump if AX < BX (SF ≠ OF)
+\end{lstlisting}
+
+\begin{center}
+   \large
+   \textbf{Example}
+\end{center}
+
+\textbf{Example-1:} Write an assembly program to check the value in the AX register and classify it as negative, zero, or positive. Based on the classification:
+\begin{itemize}[parsep=0pt]
+   \item If AX contains a negative number, store -1 in the BX register.
+   \item If AX contains zero, store 0 in the BX register.
+   \item If AX contains a positive number, store 1 in the BX register.
+\end{itemize}
+
+\begin{lstlisting}
+.MODEL SMALL
+
+.CODE
+MAIN PROC
+   MOV AX, -5        ; Set a number to AX
+   CMP AX, 0         ; Compare the number with 0
+   JL NEGATIVE       ; Jump to NEGATIVE if AX < 0
+   JE ZERO           ; Jump to ZERO if AX == 0
+   JG POSITIVE       ; Jump to POSITIVE if AX > 0
+
+NEGATIVE:
+   MOV BX, -1        ; Set BX = -1 (Negative)
+   JMP END_IF        ; Skip the rest
+
+ZERO:
+   MOV BX, 0         ; Set BX = 0 (Zero)
+   JMP END_IF        ; Skip the rest
+
+POSITIVE:
+   MOV BX, 1         ; Set BX = 1 (Positive)
+   JMP END_IF        ; Skip the rest
+
+END_IF:
+   MOV AH, 4Ch       ; Exit program
+   INT 21h
+MAIN ENDP
+END MAIN
+\end{lstlisting}
+
+\textbf{Example-2:} 
+Write an assembly program to input three integer values (Byte form) \textit{X}, \textit{Y}, and \textit{C} from the console, where \textit{X} and \textit{Y} are integers between {0} and {9}.
+Based on the value of \textit{C}:
+\begin{enumerate}[parsep=0pt]
+    \item If \textit{C = 0}, display the {maximum} number.
+    \item If \textit{C = 1}, display the {minimum} number.
+\end{enumerate}
+
+\vspace{1em}
+\begin{lstlisting}
+.MODEL SMALL
+
+.CODE
+MAIN PROC
+   ; Input X
+   MOV AH, 01h      ; Read X
+   INT 21h
+   SUB AL, '0'      ; Convert ASCII to number
+   MOV BL, AL       ; Store X in BL
+
+   ; Input Y
+   MOV AH, 01h      ; Read Y
+   INT 21h
+   SUB AL, '0'      ; Convert ASCII to number
+   MOV BH, AL       ; Store Y in BH
+
+   ; Input C
+   MOV AH, 01h      ; Read C
+   INT 21h
+   SUB AL, '0'      ; Convert ASCII to number
+
+   ; Determine Max or Min
+   CMP AL, 0        ; Check C
+   JE FIND_MAX      ; Jump if C = 0
+   CMP AL, 1        ; Check if C = 1
+   JE FIND_MIN
+   JMP EXIT         ; Invalid C, exit
+
+FIND_MAX:
+   CMP BL, BH       ; Compare X (BL) and Y (BH)
+   JGE DISPLAY_X    ; If X >= Y, display X
+   MOV AL, BH       ; Else, display Y
+   JMP STORE_RESULT
+
+FIND_MIN:
+   CMP BL, BH       ; Compare X (BL) and Y (BH)
+   JLE DISPLAY_X    ; If X <= Y, display X
+   MOV AL, BH       ; Else, display Y
+   JMP STORE_RESULT
+
+DISPLAY_X:
+   MOV AL, BL       ; Move X (BL) to AL
+
+DISPLAY_RESULT:
+   ADD AL, '0'      ; Convert to ASCII for display
+   MOV DL, AL       ; Load character into DL
+   MOV AH, 02h      ; DOS: Display character
+   INT 21h
+   JMP EXIT         ; Exit program
+  
+EXIT:
+   MOV AH, 4Ch      ; DOS: Exit program
+   INT 21h
+MAIN ENDP
+END MAIN
+\end{lstlisting}
+
+\vspace{2em}
+\textbf{Example-3:} 
+Write an assembly program to read a character from the console and if it is an uppercase letter (A-Z), display it.
+
+\begin{lstlisting}
+.MODEL SMALL
+
+.CODE
+MAIN PROC
+   MOV AH, 01h      ; DOS: Read character
+   INT 21h          ; Get character in AL
+
+   CMP AL, 'A'      ; Check if AL >= 'A'
+   JL EXIT          ; If not, exit
+   CMP AL, 'Z'      ; Check if AL <= 'Z'
+   JG EXIT          ; If not, exit
+
+   MOV DL, AL       ; Move the character to DL for display
+   MOV AH, 02h      ; DOS: function to display character
+   INT 21h          ; Display the character
+
+EXIT:
+   MOV AH, 4Ch      ; DOS: Exit program
+   INT 21h
+MAIN ENDP
+END MAIN
+\end{lstlisting}
+
+\textbf{Practice Questions:}
+\begin{enumerate}
+   \item Write an assembly program to read a character from the console and if it is an lowercase letter (a-z), display it.
+   \item Write an assembly program to input an alphabet and convert it into its opposite case. If any other key is pressed, then it will display the string “INVALID INPUT”.
+
+   \item Write an assembly program to input a number from the console and if the character is a vowel (A, E, I, O, U, a, e, i, o, u), display “Vowel”. Otherwise, display “Consonant”.
+   
+   \item Write an assembly program to input a number from the console and if the character is a digit (0-9), display it.
+\end{enumerate}
+
+
+\section{Looping}
+A loop is a sequence of instructions that is repeated.\\
+\textbf{Unconditional / Count-Controlled Loop:} The number of iterations is known before the loop starts. e.g \lstinline|FOR| loop.\\
+\textbf{Condition-Controlled Loop:} The number of iterations is not known before the loop starts.
+\begin{itemize}
+   \item \textbf{Entry-Controlled Loop:} The condition is checked at the beginning of the loop. e.g \lstinline|WHILE| loop.
+   \item \textbf{Exit-Controlled Loop:} The condition is checked at the end of the loop. e.g \lstinline|DO-WHILE| loop.
+\end{itemize}
+
+\subsection{Unconditional Loop}
+\textbf{Example: Write an assembly program to find out the sum of the odd numbers up to N terms and put the sum in AX.} \textcolor{keyword}{**}
+\begin{lstlisting}
+.MODEL SMALL
+
+.CODE
+MAIN PROC
+   MOV AH,01h          ; Function to read a character
+   INT 21h             ; Wait for user input
+   SUB AL,'0'          ; Convert ASCII to numeric
+   
+   MOV CL, AL          ; Store the number of terms in CL
+   MOV AX, 0           ; AX will accumulate the sum
+   MOV BX, 1           ; Initialize BX with first odd number 1
+
+REP:
+   ADD AX, BX          ; Add the current odd number to the sum
+   ADD BX, 2           ; Move to the next odd number
+   LOOP REP            ; Decrement CL and loop if CL > 0
+
+   HLT                 ; Halt the program
+
+MAIN ENDP
+END MAIN
+\end{lstlisting}
+
+\subsection{Conditional Loop}
+\textbf{Example:}
+Write an assembly program to count the number of characters in a input line until a carriage return is pressed.
+
+\subsubsection{While Loop}
+\begin{lstlisting}
+.MODEL SMALL
+
+.CODE
+MAIN PROC
+   MOV DX, 0        ; Initialize counter to 0
+   MOV AH, 01h      ; DOS: function to read a character
+   INT 21h          ; read a character
+
+WHILE:
+   CMP AL, 0Dh      ; Check if Enter key (Carriage Return)
+   JE EXIT          ; If Enter key, exit the program
+   INC DX           ; Increment counter (stored in DX)
+   INT 21h          ; read a character
+   JMP WHILE        ; Repeat the loop
+
+EXIT:
+   MOV AH, 4Ch      ; DOS: Exit program
+   INT 21h
+
+MAIN ENDP
+END MAIN
+\end{lstlisting}
+
+\vspace{1em}
+\textbf{Example:}
+Write an assembly program to calculate the sum of numbers entered by the user until the user enters 0.
+\subsubsection{Do-While Loop}
+\begin{lstlisting}
+.MODEL SMALL
+
+.CODE
+MAIN PROC
+   MOV DX, 0                ; Clear DX, it will store the sum
+
+DO_WHILE:
+   MOV AH, 01h              ; Read a character
+   INT 21h
+   SUB AL, '0'              ; Convert ASCII to integer
+   ADD DX, AX               ; Add the input number to the sum in DX
+
+   CMP AL, 0                ; Check if input is 0
+   JNE DO_WHILE             ; Continue the loop, if not 0
+
+END_DO_WHILE:
+   MOV AH, 4Ch              ; DOS interrupt for program termination
+   INT 21h
+
+MAIN ENDP
+END MAIN
+\end{lstlisting}
+
+

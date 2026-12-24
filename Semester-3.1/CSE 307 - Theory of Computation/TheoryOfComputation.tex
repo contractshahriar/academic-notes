@@ -1,0 +1,33 @@
+\documentclass[oneside]{book}
+\usepackage[nomarginpar, margin=1.27cm]{geometry}
+\input{/Users/shahriararfin/Workspace/LaTex/#Packages/Preamble.tex}
+\input{/Users/shahriararfin/Workspace/LaTex/#Packages/Syntax.tex}
+
+\title{Theory of Computation Handbook}
+\author{Shahriar Arefin}
+\date{Spring 24}
+
+% Inlude preamble
+\input{preamble/Preamble}
+
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+% Create the title page
+\include{chapters/Titlepage}
+
+\frontmatter
+\pagenumbering{Roman}
+% Table of contents
+\tableofcontents
+
+
+% Main content
+\mainmatter % Switch to Arabic numbering for main chapters
+
+
+% Chapters
+\include{chapters/Automata}
+\include{chapters/PushdownAutomata}
+
+\end{document}
